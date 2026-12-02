@@ -66,5 +66,205 @@
         "stream": false
       }
     ]
+  },
+  "block.brittle_ice.break": {
+    "subtitle": "subtitles.block.generic.break",
+    "sounds": [
+      "stellaris:block/brittle_ice/break1",
+      "stellaris:block/brittle_ice/break2",
+      "stellaris:block/brittle_ice/break3",
+      "stellaris:block/brittle_ice/break4",
+      "stellaris:block/brittle_ice/break5",
+      "stellaris:block/brittle_ice/break6"
+    ]
+  },
+  "block.brittle_ice.step": {
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      "stellaris:block/brittle_ice/step1",
+      "stellaris:block/brittle_ice/step2",
+      "stellaris:block/brittle_ice/step3",
+      "stellaris:block/brittle_ice/step4",
+      "stellaris:block/brittle_ice/step5",
+      "stellaris:block/brittle_ice/step6"
+    ]
+  },
+  "block.brittle_ice.place": {
+    "subtitle": "subtitles.block.generic.place",
+    "sounds": [
+      "stellaris:block/brittle_ice/place1",
+      "stellaris:block/brittle_ice/place2",
+      "stellaris:block/brittle_ice/place3",
+      "stellaris:block/brittle_ice/place4",
+      "stellaris:block/brittle_ice/place5",
+      "stellaris:block/brittle_ice/place6"
+    ]
+  },
+  "block.brittle_ice.hit": {
+    "subtitle": "subtitles.block.generic.hit",
+    "sounds": [
+      "stellaris:block/brittle_ice/hit1",
+      "stellaris:block/brittle_ice/hit2",
+      "stellaris:block/brittle_ice/hit3",
+      "stellaris:block/brittle_ice/hit4",
+      "stellaris:block/brittle_ice/hit5",
+      "stellaris:block/brittle_ice/hit6"
+    ]
+  },
+  "block.brittle_ice.fall": {
+    "subtitle": "subtitles.block.generic.fall",
+    "sounds": [
+      "stellaris:block/brittle_ice/step1",
+      "stellaris:block/brittle_ice/step2",
+      "stellaris:block/brittle_ice/step3",
+      "stellaris:block/brittle_ice/step4",
+      "stellaris:block/brittle_ice/step5",
+      "stellaris:block/brittle_ice/step6"
+    ]
+  },
+  "block.brittle_ice.crack": {
+    "sounds": [
+      "stellaris:block/brittle_ice/crack1",
+      "stellaris:block/brittle_ice/crack2",
+      "stellaris:block/brittle_ice/crack3",
+      "stellaris:block/brittle_ice/crack4",
+      "stellaris:block/brittle_ice/crack5"
+    ]
+  },
+  "block.ice_crystal.break": {
+    "subtitle": "subtitles.block.generic.break",
+    "sounds": [
+      "stellaris:block/ice_crystal/break1",
+      "stellaris:block/ice_crystal/break2",
+      "stellaris:block/ice_crystal/break3",
+      "stellaris:block/ice_crystal/break4",
+      "stellaris:block/ice_crystal/break5"
+    ]
+  },
+  "block.ice_crystal.step": {
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      "stellaris:block/ice_crystal/step1",
+      "stellaris:block/ice_crystal/step2",
+      "stellaris:block/ice_crystal/step3",
+      "stellaris:block/ice_crystal/step4",
+      "stellaris:block/ice_crystal/step5"
+    ]
+  },
+  "block.ice_crystal.place": {
+    "subtitle": "subtitles.block.generic.place",
+    "sounds": [
+      "stellaris:block/ice_crystal/place1",
+      "stellaris:block/ice_crystal/place2",
+      "stellaris:block/ice_crystal/place3",
+      "stellaris:block/ice_crystal/place4",
+      "stellaris:block/ice_crystal/place5"
+    ]
+  },
+  "block.ice_crystal.hit": {
+    "subtitle": "subtitles.block.generic.hit",
+    "sounds": [
+      "stellaris:block/ice_crystal/hit1",
+      "stellaris:block/ice_crystal/hit2",
+      "stellaris:block/ice_crystal/hit3",
+      "stellaris:block/ice_crystal/hit4",
+      "stellaris:block/ice_crystal/hit5"
+    ]
+  },
+  "block.ice_crystal.fall": {
+    "subtitle": "subtitles.block.generic.fall",
+    "sounds": [
+      "stellaris:block/ice_crystal/step1",
+      "stellaris:block/ice_crystal/step2",
+      "stellaris:block/ice_crystal/step3",
+      "stellaris:block/ice_crystal/step4",
+      "stellaris:block/ice_crystal/step5"
+    ]
+  },
+  "block.ice_crystal.ambient": {
+    "sounds": [
+      "stellaris:block/ice_crystal/ambient1",
+      "stellaris:block/ice_crystal/ambient2",
+      "stellaris:block/ice_crystal/ambient3",
+      "stellaris:block/ice_crystal/ambient4",
+      "stellaris:block/ice_crystal/ambient5",
+      "stellaris:block/ice_crystal/ambient6",
+      "stellaris:block/ice_crystal/ambient7",
+      "stellaris:block/ice_crystal/ambient8",
+      "stellaris:block/ice_crystal/ambient9",
+      "stellaris:block/ice_crystal/ambient10",
+      "stellaris:block/ice_crystal/ambient11",
+      "stellaris:block/ice_crystal/ambient12",
+      "stellaris:block/ice_crystal/ambient13",
+      "stellaris:block/ice_crystal/ambient14",
+      "stellaris:block/ice_crystal/ambient15",
+      "stellaris:block/ice_crystal/ambient16",
+      "stellaris:block/ice_crystal/ambient17",
+      "stellaris:block/ice_crystal/ambient18",
+      "stellaris:block/ice_crystal/ambient19",
+      "stellaris:block/ice_crystal/ambient20",
+      "stellaris:block/ice_crystal/ambient21",
+      "stellaris:block/ice_crystal/ambient22",
+      "stellaris:block/ice_crystal/ambient23",
+      "stellaris:block/ice_crystal/ambient24",
+      "stellaris:block/ice_crystal/ambient25",
+      "stellaris:block/ice_crystal/ambient26",
+      "stellaris:block/ice_crystal/ambient27",
+      "stellaris:block/ice_crystal/ambient28"
+    ]
+  },
+  "block.icicle.break": {
+    "subtitle": "subtitles.block.generic.break",
+    "sounds": [
+      "stellaris:block/icicle/break1",
+      "stellaris:block/icicle/break2",
+      "stellaris:block/icicle/break3",
+      "stellaris:block/icicle/break4",
+      "stellaris:block/icicle/break5",
+      "stellaris:block/icicle/break6"
+    ]
+  },
+  "block.icicle.step": {
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      "stellaris:block/icicle/step1",
+      "stellaris:block/icicle/step2",
+      "stellaris:block/icicle/step3",
+      "stellaris:block/icicle/step4",
+      "stellaris:block/icicle/step5",
+      "stellaris:block/icicle/step6"
+    ]
+  },
+  "block.icicle.place": {
+    "subtitle": "subtitles.block.generic.place",
+    "sounds": [
+      "stellaris:block/icicle/place1",
+      "stellaris:block/icicle/place2",
+      "stellaris:block/icicle/place3",
+      "stellaris:block/icicle/place4",
+      "stellaris:block/icicle/place5",
+      "stellaris:block/icicle/place6"
+    ]
+  },
+  "block.icicle.hit": {
+    "subtitle": "subtitles.block.generic.hit",
+    "sounds": [
+      "stellaris:block/icicle/hit1",
+      "stellaris:block/icicle/hit2",
+      "stellaris:block/icicle/hit3",
+      "stellaris:block/icicle/hit4",
+      "stellaris:block/icicle/hit5"
+    ]
+  },
+  "block.icicle.fall": {
+    "subtitle": "subtitles.block.generic.fall",
+    "sounds": [
+      "stellaris:block/icicle/land1",
+      "stellaris:block/icicle/land2",
+      "stellaris:block/icicle/land3",
+      "stellaris:block/icicle/land4",
+      "stellaris:block/icicle/land5",
+      "stellaris:block/icicle/land6"
+    ]
   }
 }
