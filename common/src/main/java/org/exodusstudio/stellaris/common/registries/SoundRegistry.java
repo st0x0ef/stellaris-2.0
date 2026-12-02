@@ -39,6 +39,10 @@ public class SoundRegistry {
     public static final RegistrySupplier<SoundEvent> ICICLE_HIT = registerSound("block.icicle.hit");
     public static final RegistrySupplier<SoundEvent> ICICLE_FALL = registerSound("block.icicle.fall");
 
+    public static final RegistrySupplier<SoundEvent> BLENDER_LOOP = SOUNDS.register("blender_loop", () -> SoundEvent.createVariableRangeEvent(IdentifierUtils.id("blender_loop")));
+    public static final RegistrySupplier<SoundEvent> BLENDER_START = SOUNDS.register("blender_start", () -> SoundEvent.createVariableRangeEvent(IdentifierUtils.id("blender_start")));
+    public static final RegistrySupplier<SoundEvent> BLENDER_END = SOUNDS.register("blender_end", () -> SoundEvent.createVariableRangeEvent(IdentifierUtils.id("blender_end")));
+
 
     public static RegistrySupplier<SoundEvent> registerSound(String key) {
         return SOUNDS.register(key, () -> SoundEvent.createVariableRangeEvent(IdentifierUtils.id(key)));
