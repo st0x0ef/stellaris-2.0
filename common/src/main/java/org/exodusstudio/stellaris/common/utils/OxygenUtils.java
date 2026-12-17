@@ -243,6 +243,13 @@ public class OxygenUtils {
 
                 Cell cell = classify(level, neighbor);
                 if (cell == Cell.WALL) {
+                    /* This line solved the suffocation problem.
+                    *  If the max blocks limit is a problem, you might want to add these to another
+                    *   set first and then combine them before sending the result.
+                    *  NOTE that this solution will still show the full block count client-side,
+                    *   and will allow for numbers bigger than OxygenUtils.MAX_BLOCKS to show.
+                    */
+                    oxygenablePositions.add(neighbor);
                     continue;
                 }
 
@@ -289,7 +296,7 @@ public class OxygenUtils {
     }
 
     private static boolean sealsRoom(BlockState state) {
-        if (state.isAir()) {
+        if (state.isAir() || state.canBeReplaced()) {
             return false;
         }
 

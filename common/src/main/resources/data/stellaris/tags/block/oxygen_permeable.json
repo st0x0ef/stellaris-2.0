@@ -4,6 +4,7 @@
     "#minecraft:doors",
     "#minecraft:trapdoors",
     "#minecraft:fence_gates",
-    "#minecraft:climbable"
+    "#minecraft:climbable",
+    "#minecraft:replaceable"
   ]
 }
