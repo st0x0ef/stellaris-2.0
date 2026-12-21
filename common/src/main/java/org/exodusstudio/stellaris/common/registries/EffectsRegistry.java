@@ -8,6 +8,7 @@ import net.minecraft.world.effect.MobEffect;
 import org.exodusstudio.stellaris.Stellaris;
 import org.exodusstudio.stellaris.common.effects.CorrosionEffect;
 import org.exodusstudio.stellaris.common.effects.InfectedEffect;
+import org.exodusstudio.stellaris.common.effects.MutationEffect;
 import org.exodusstudio.stellaris.common.utils.IdentifierUtils;
 
 public class EffectsRegistry {
@@ -15,11 +16,13 @@ public class EffectsRegistry {
 
     public static final Identifier CORROSION = IdentifierUtils.id("corrosion");
     public static final Identifier INFECTED = IdentifierUtils.id("infected");
+    public static final Identifier MUTATION = IdentifierUtils.id("mutation");
 
     public static void register() {
         // DO NOT CONVERT THESE TO CONSTANTS AND DO NOT REFERENCE THESE DIRECTLY
         EFFECTS.register(CORROSION, CorrosionEffect::new);
         EFFECTS.register(INFECTED, InfectedEffect::new);
+        EFFECTS.register(MUTATION, MutationEffect::new);
 
         EFFECTS.register();
     }

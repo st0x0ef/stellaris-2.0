@@ -203,6 +203,12 @@ public final class ItemsRegistry {
             (p) -> new GeigerCounterItem(p.component(DataComponentsRegistry.GEIGER_COUNTER.get(),
                     new GeigerCounterComponent(GeigerCounterComponent.Type.TOTAL_RADIATION, 5)), 10));
 
+    public static final RegistrySupplier<SerumItem> SERUM = item("serum",
+            (p) -> new SerumItem(0.3f, p));
+
+    public static final RegistrySupplier<SerumItem> SUPER_SERUM = item("super_serum",
+            (p) -> new SerumItem(1.0f, p));
+
 
     // Foods
     public static final RegistrySupplier<Item> MOON_BERRIES = item("moon_berries", (p) -> new Item(p.food(Foods.GLOW_BERRIES).useItemDescriptionPrefix()));

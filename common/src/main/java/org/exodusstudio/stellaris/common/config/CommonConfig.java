@@ -200,8 +200,15 @@ public class CommonConfig implements PostValidation {
         @ScreenInfos.Description(value = "config.stellaris.radiationConfig.radiationDamageMultiplier.desc")
         public float radiationDamageMultiplier = 0.05f;
 
-        @ScreenInfos.Description(value = "config.stellaris.radiationConfig.mutationPerRadiationDamage.desc")
-        public float mutationPerRadiationDamage = 0.00001f;
+        @ScreenInfos.Description(value = "config.stellaris.radiationConfig.mutationProgressEveryTick.desc")
+        public float mutationProgressEveryTick = 20;
+
+        @ScreenInfos.Description(value = "config.stellaris.radiationConfig.mutationProgressStep.desc")
+        public float mutationProgressStep = 0.025f;
+
+        @ScreenInfos.Description(value = "config.stellaris.radiationConfig.mutationEffectChance.desc")
+        public int mutationEffectChance = 20;
+
 
         @ScreenInfos.Description(value = "config.stellaris.radiationConfig.radiationDetectionRadius.desc")
         public int radiationDetectionRadius = 5;

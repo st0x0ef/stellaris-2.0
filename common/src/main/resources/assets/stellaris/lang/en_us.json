@@ -373,6 +373,12 @@
   "item.stellaris.space_station_blueprint": "Space Station Blueprint",
   "item.stellaris.geiger_counter_tier_1": "Tier 1 Geiger Counter",
   "item.stellaris.radioactive_waste": "Radioactive Waste",
+  "item.stellaris.serum": "Serum",
+  "item.stellaris.super_serum": "Super Serum",
+
+  "item.minecraft.potion.effect.mutation": "Potion of Mutation",
+  "item.minecraft.splash_potion.effect.mutation": "Splash Potion of Mutation",
+  "item.minecraft.lingering_potion.effect.mutation": "Lingering Potion of Mutation",
 
 
   "fluid.stellaris.hydrogen": "Hydrogen",
@@ -536,6 +542,8 @@
   "tooltip.item.stellaris.space_station_blueprint.in_rocket": "Put it in the rocket inventory to build the station on arrival.",
   "tooltip.item.stellaris.space_station_blueprint.plan_first": "Plan a station in the Engineering Station to use this blueprint.",
   "tooltip.item.stellaris.radiation_container": "Radiation Contained : %s/%s",
+  "tooltip.item.stellaris.serum": "Cure %s%% of the mutation.",
+
   "config.stellaris.parasiteConfig": "Parasite Settings",
   "config.stellaris.enableParasiteDrop": "Enable Parasite Drops in Blue Liquid",
   "config.stellaris.minDropIntervalTicks": "Minimum Ticks Before Dropping",
@@ -583,15 +591,18 @@
   "config.stellaris.enableRadiationSystem": "Enable Radiation System",
   "config.stellaris.radiationDamageInterval": "Radiation Damage Interval",
   "config.stellaris.radiationDamageMultiplier": "Radiation Damage Multiplier",
-  "config.stellaris.mutationPerRadiationDamage": "Mutation Per Radiation Damage",
+  "config.stellaris.mutationProgressEveryTick": "Mutation Progress Every Tick",
+  "config.stellaris.mutationProgressStep": "Mutation Progress Step",
   "config.stellaris.radiationDetectionRadius": "Radiation Detection Radius",
   "config.stellaris.radiationConfig.desc": "Settings related to the radiation system.",
   "config.stellaris.radiationConfig.enableRadiationSystem.desc": "Enable or disable the radiation system.",
   "config.stellaris.radiationConfig.radiationDamageInterval.desc": "How often (in ticks) radiation damage is applied.",
   "config.stellaris.radiationConfig.radiationDamageMultiplier.desc": "Multiplier applied to radiation damage.",
-  "config.stellaris.radiationConfig.mutationPerRadiationDamage.desc": "Amount of mutation gained per point of radiation damage.",
+  "config.stellaris.radiationConfig.mutationProgressEveryTick.desc": "How much mutation progress is added every tick.",
+  "config.stellaris.radiationConfig.mutationProgressStep.desc": "The mutation progress step added when radiation damage triggers mutation.",
   "config.stellaris.radiationConfig.radiationDetectionRadius.desc": "Radius (in blocks) in which radiation is detected.",
-
+  "config.stellaris.radiationConfig.mutationEffectChance": "Mutation Effect Chance",
+  "config.stellaris.radiationConfig.mutationEffectChance.desc": "Chance (1 in N) that a mutation effect is applied when radiation damage is received.",
   "config.stellaris.parasiteConfig.desc": "Settings related to the parasite infection system.",
   "config.stellaris.researchDelay": "Research Delay",
 
@@ -681,6 +692,7 @@
 
   "effect.stellaris.infected": "Infected",
   "effect.stellaris.corrosion": "Corrosion",
+  "effect.stellaris.mutation": "Mutation",
 
   "entity.stellaris.rocket": "Rocket",
   "entity.stellaris.lander": "Lander",

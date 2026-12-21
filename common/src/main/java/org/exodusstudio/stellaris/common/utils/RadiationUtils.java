@@ -4,10 +4,13 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -15,12 +18,10 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import org.exodusstudio.stellaris.Stellaris;
 import org.exodusstudio.stellaris.common.mutation.MutationState;
 import org.exodusstudio.stellaris.common.registries.DamageTypesRegistry;
+import org.exodusstudio.stellaris.common.registries.EffectsRegistry;
 import org.exodusstudio.stellaris.platform.DataAttachmentsPlatform;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class RadiationUtils {
 
@@ -110,12 +111,16 @@ public class RadiationUtils {
                     DamageTypesRegistry.source(serverLevel, DamageTypesRegistry.RADIATION),
                     radiationLevel * Stellaris.CONFIG.radiationConfig.radiationDamageMultiplier);
 
+            if (Stellaris.CONFIG.radiationConfig.mutationEffectChance > 0) {
+                int chance = Stellaris.CONFIG.radiationConfig.mutationEffectChance;
+                if (serverLevel.getRandom().nextInt(chance) == 0) {
 
-            // We add radiation
-            MutationState mutationState = getMutationStateForEntity(entity);
-            mutationState = mutationState.advance(Stellaris.CONFIG.radiationConfig.mutationPerRadiationDamage * radiationLevel);
-            entity.stellaris$saveDataAttachments(MutationState.ID, mutationState);
+                    Holder<MobEffect> mutation = EffectsRegistry.getHolder(EffectsRegistry.MUTATION);
 
+                    //TODO change the duration
+                    entity.addEffect(new MobEffectInstance(mutation, 100, 0));
+                }
+            }
 
         }
     }
