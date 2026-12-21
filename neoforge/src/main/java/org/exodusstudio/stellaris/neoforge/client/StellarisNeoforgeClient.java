@@ -17,6 +17,7 @@ import org.exodusstudio.stellaris.client.StellarisClient;
 import org.exodusstudio.stellaris.client.debug.OxygenDebugRenderer;
 import org.exodusstudio.stellaris.client.registry.BoatModelLayerRegistry;
 import org.exodusstudio.stellaris.client.registry.KeyMappingsRegistry;
+import org.exodusstudio.stellaris.client.renderers.blender.BlenderBlockModel;
 import org.exodusstudio.stellaris.client.renderers.blender.BlenderBlockRenderer;
 import org.exodusstudio.stellaris.client.renderers.flag.FlagBlockModel;
 import org.exodusstudio.stellaris.client.renderers.flag.FlagBlockRenderer;
@@ -184,6 +185,7 @@ public class StellarisNeoforgeClient {
         event.registerLayerDefinition(SmallRocketModel.LAYER_LOCATION, SmallRocketModel::createBodyLayer);
         event.registerLayerDefinition(BigRocketModel.LAYER_LOCATION, BigRocketModel::createBodyLayer);
         event.registerLayerDefinition(RoverModel.LAYER_LOCATION, RoverModel::createBodyLayer);
+        event.registerLayerDefinition(BlenderBlockModel.LAYER_LOCATION, BlenderBlockModel::createBodyLayer);
     }
 
     @SubscribeEvent
