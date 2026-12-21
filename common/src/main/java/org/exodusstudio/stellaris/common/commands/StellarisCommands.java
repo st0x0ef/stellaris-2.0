@@ -20,6 +20,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -37,6 +38,7 @@ import org.exodusstudio.stellaris.common.data.PlanetsData;
 import org.exodusstudio.stellaris.common.entities.vehicles.LanderEntity;
 import org.exodusstudio.stellaris.common.entities.vehicles.RocketEntity;
 import org.exodusstudio.stellaris.common.menus.MainTabletMenu;
+import org.exodusstudio.stellaris.common.mutation.MutationState;
 import org.exodusstudio.stellaris.common.network.packets.CountdownOverlayPacket;
 import org.exodusstudio.stellaris.common.network.packets.StartFadePacket;
 import org.exodusstudio.stellaris.common.utils.*;
@@ -57,6 +59,7 @@ public class StellarisCommands {
         countdownCommand(builder);
         infectionCommand(builder);
         radiationCommand(builder);
+        mutationCommand(builder);
         builder.register();
     }
 
@@ -73,33 +76,33 @@ public class StellarisCommands {
                                     return context.success();
                                 })
                         )
-                ).addSubCommand(builder.createSubCommand("oil")
-                        .addSubCommand(builder.createSubCommand("get").execute((context -> {
-                            if(!context.runByPlayer()) {
+        ).addSubCommand(builder.createSubCommand("oil")
+                .addSubCommand(builder.createSubCommand("get").execute((context -> {
+                    if (!context.runByPlayer()) {
+                        return context.failure();
+                    }
+                    ChunkAccess access = context.getPlayer().level().getChunk(context.getPlayer().getOnPos());
+                    context.sendSuccess(Component.translatable("command.stellaris.oil.level", access.stellaris$getChunkOilLevel()), true);
+
+                    return context.success();
+                })))
+                .addSubCommand(builder.createSubCommand("set")
+                        .addArgument(ArgumentBuilder.of("quantity", IntegerArgumentType.integer(0, Math.max(0, Stellaris.CONFIG.oilConfig.maxOil))))
+                        .execute((context -> {
+
+                            if (!context.runByPlayer()) {
                                 return context.failure();
                             }
-                            ChunkAccess access = context.getPlayer().level().getChunk(context.getPlayer().getOnPos());
+
+                            ServerPlayer player = context.getPlayer();
+                            int quantity = IntegerArgumentType.getInteger(context.context(), "quantity");
+                            ChunkAccess access = player.level().getChunk(context.getPlayer().getOnPos());
+                            access.stellaris$setChunkOilLevel(quantity);
                             context.sendSuccess(Component.translatable("command.stellaris.oil.level", access.stellaris$getChunkOilLevel()), true);
 
                             return context.success();
                         })))
-                        .addSubCommand(builder.createSubCommand("set")
-                                .addArgument(ArgumentBuilder.of("quantity", IntegerArgumentType.integer(0, Math.max(0, Stellaris.CONFIG.oilConfig.maxOil))))
-                                .execute((context -> {
-
-                                    if(!context.runByPlayer()) {
-                                        return context.failure();
-                                    }
-
-                                    ServerPlayer player = context.getPlayer();
-                                    int quantity = IntegerArgumentType.getInteger(context.context(), "quantity");
-                                    ChunkAccess access = player.level().getChunk(context.getPlayer().getOnPos());
-                                    access.stellaris$setChunkOilLevel(quantity);
-                                    context.sendSuccess(Component.translatable("command.stellaris.oil.level", access.stellaris$getChunkOilLevel()), true);
-
-                                    return context.success();
-                                })))
-                );
+        );
     }
 
     private void planetsCommand(CommandBuilder builder) {
@@ -226,7 +229,7 @@ public class StellarisCommands {
 
                                     ServerPlayer player = context.getPlayer();
                                     Entity vehicle = player.getVehicle();
-                                    if( vehicle instanceof RocketEntity rocketEntity) {
+                                    if (vehicle instanceof RocketEntity rocketEntity) {
                                         LanderEntity landerEntity = new LanderEntity(player.level(), true);
                                         landerEntity.setPos(rocketEntity.getPosition(1f));
                                         player.level().addFreshEntity(landerEntity);
@@ -269,13 +272,13 @@ public class StellarisCommands {
         baseAdmin.addSubCommand(
                 builder.createSubCommand("list")
                         .execute((c) -> {
-                            AntennaSavedData  antennaSavedData = AntennaSavedData.getSavedAntennas(c.getServer());
+                            AntennaSavedData antennaSavedData = AntennaSavedData.getSavedAntennas(c.getServer());
 
                             Map<UUID, Antenna> antennas = antennaSavedData.getAntennas(null);
 
                             MutableComponent component = Component.translatable("command.stellaris.antennas.header");
 
-                            for(Map.Entry<UUID, Antenna> entry : antennas.entrySet()) {
+                            for (Map.Entry<UUID, Antenna> entry : antennas.entrySet()) {
                                 UUID uuid = entry.getKey();
                                 Antenna antenna = entry.getValue();
                                 component.append("\n").append(Component.translatable("command.stellaris.antennas.entry", uuid.toString(), antenna.name, antenna.blockPos.toShortString()));
@@ -319,7 +322,7 @@ public class StellarisCommands {
                             UUID uuid;
                             try {
                                 uuid = UUID.fromString(name);
-                            } catch(IllegalArgumentException e) {
+                            } catch (IllegalArgumentException e) {
                                 Map.Entry<UUID, Antenna> antenna = antennaSavedData.getAntenna(name);
                                 uuid = antenna == null ? null : antenna.getKey();
                             }
@@ -334,7 +337,6 @@ public class StellarisCommands {
 
                             return c.success();
                         })));
-
 
 
         builder.addSubCommand(baseAdmin);
@@ -380,7 +382,7 @@ public class StellarisCommands {
             return commandSourceWrapper.success();
         });
 
-        getStageNoArgs.addArgument(ArgumentBuilder.of("player", EntityArgument.player()).execute(commandSourceWrapper  -> {
+        getStageNoArgs.addArgument(ArgumentBuilder.of("player", EntityArgument.player()).execute(commandSourceWrapper -> {
             ServerPlayer player;
             try {
                 player = EntityArgument.getPlayer(commandSourceWrapper.context(), "player");
@@ -432,7 +434,7 @@ public class StellarisCommands {
             return commandSourceWrapper.success();
         });
 
-        isImmunisedNoArgs.addArgument(ArgumentBuilder.of("player", EntityArgument.player()).execute(commandSourceWrapper  -> {
+        isImmunisedNoArgs.addArgument(ArgumentBuilder.of("player", EntityArgument.player()).execute(commandSourceWrapper -> {
             ServerPlayer player;
             try {
                 player = EntityArgument.getPlayer(commandSourceWrapper.context(), "player");
@@ -488,32 +490,31 @@ public class StellarisCommands {
                 builder.createSubCommand("set")
                         .addArgument(ArgumentBuilder.of("blockPos", BlockPosArgument.blockPos())
                                 .addArgument(ArgumentBuilder.of("radiationLevel", FloatArgumentType.floatArg(0.0F))
-                                .execute(c -> {
-                                    if (!c.runByPlayer()) {
-                                        return c.failure();
-                                    }
+                                        .execute(c -> {
+                                            if (!c.runByPlayer()) {
+                                                return c.failure();
+                                            }
 
-                                    Player player = c.getPlayer();
-                                    Level level = player.level();
-                                    BlockPos pos = BlockPosArgument.getBlockPos(c.context(), "blockPos");
+                                            Player player = c.getPlayer();
+                                            Level level = player.level();
+                                            BlockPos pos = BlockPosArgument.getBlockPos(c.context(), "blockPos");
 
-                                    if(level.getBlockState(pos).isAir()) {
-                                        c.sendFailure(Component.translatable("command.stellaris.radiation.air_block", pos.toShortString()));
-                                        return c.failure();
-                                    }
+                                            if (level.getBlockState(pos).isAir()) {
+                                                c.sendFailure(Component.translatable("command.stellaris.radiation.air_block", pos.toShortString()));
+                                                return c.failure();
+                                            }
 
-                                    float radiationLevel = FloatArgumentType.getFloat(c.context(), "radiationLevel");
+                                            float radiationLevel = FloatArgumentType.getFloat(c.context(), "radiationLevel");
 
-                                    RadiationUtils.modifyBlockMap(
-                                            player.level().getChunk(pos),
-                                            pos,
-                                            radiationLevel, false);
+                                            RadiationUtils.modifyBlockMap(
+                                                    player.level().getChunk(pos),
+                                                    pos,
+                                                    radiationLevel, false);
 
 
-
-                                    c.sendSuccess(Component.translatable("command.stellaris.radiation.added", pos.toShortString()), false);
-                                    return c.success();
-                                }))));
+                                            c.sendSuccess(Component.translatable("command.stellaris.radiation.added", pos.toShortString()), false);
+                                            return c.success();
+                                        }))));
 
         radiationCommand.addSubCommand(builder.createSubCommand("get")
                 .addArgument(ArgumentBuilder.of("radius", IntegerArgumentType.integer())
@@ -527,7 +528,7 @@ public class StellarisCommands {
                                     c.getPlayer().blockPosition(), Stellaris.CONFIG.radiationConfig.radiationDetectionRadius);
 
                             MutableComponent component = Component.translatable("command.stellaris.radiation.header", radius);
-                            for(Pair<BlockPos, Float> pair : radiationBlocks) {
+                            for (Pair<BlockPos, Float> pair : radiationBlocks) {
                                 BlockPos pos = pair.getFirst();
                                 BlockState state = c.getPlayer().level().getBlockState(pos);
 
@@ -540,8 +541,83 @@ public class StellarisCommands {
                         })));
 
 
-
         builder.addSubCommand(radiationCommand);
     }
+
+
+    private void mutationCommand(CommandBuilder builder) {
+        CommandBuilder mutationCommand = builder.createSubCommand("mutation");
+
+        mutationCommand.addSubCommand(
+                builder.createSubCommand("get")
+                        .addArgument(ArgumentBuilder.of("entity", EntityArgument.entity())
+                                .execute(c -> {
+                                    Entity entity;
+                                    try {
+                                        entity = EntityArgument.getEntity(c.context(), "entity");
+                                    } catch (CommandSyntaxException e) {
+                                        entity = c.getPlayer();
+                                    }
+
+                                    MutationState mutationState = RadiationUtils.getMutationStateForEntity(entity);
+
+                                    Stellaris.LOG.error(mutationState.current().toString());
+
+                                    c.sendSuccess(Component.translatable("command.stellaris.mutation.state", entity.getName(), mutationState.progress()), false);
+                                    return c.success();
+                                })));
+
+        mutationCommand.addSubCommand(
+                builder.createSubCommand("set")
+                        .addArgument(ArgumentBuilder.of("entity", EntityArgument.entity())
+                                .addArgument(ArgumentBuilder.of("progress", FloatArgumentType.floatArg(0.0f, 1.0f))
+                                        .execute(c -> {
+
+
+                                            Entity entity;
+                                            try {
+                                                entity = EntityArgument.getEntity(c.context(), "entity");
+                                            } catch (CommandSyntaxException e) {
+                                                entity = c.getPlayer();
+                                            }
+                                            float progress = FloatArgumentType.getFloat(c.context(), "progress");
+
+                                            MutationState mutationState = RadiationUtils.getMutationStateForEntity(entity);
+
+                                            mutationState = mutationState.withProgress(progress);
+
+                                            entity.stellaris$saveDataAttachments(MutationState.ID, mutationState);
+
+                                            c.sendSuccess(Component.translatable("command.stellaris.mutation.state", entity.getName(), mutationState.progress()), false);
+                                            return c.success();
+
+
+                                        }))));
+
+        mutationCommand.addSubCommand(
+                builder.createSubCommand("randomize")
+                        .addArgument(ArgumentBuilder.of("entity", EntityArgument.entity())
+                                .execute(c -> {
+
+                                    Entity entity;
+                                    try {
+                                        entity = EntityArgument.getEntity(c.context(), "entity");
+                                    } catch (CommandSyntaxException e) {
+                                        entity = c.getPlayer();
+                                    }
+
+                                    MutationState mutationState = RadiationUtils.getMutationStateForEntity(entity);
+                                    mutationState = mutationState.randomizeTarget();
+                                    entity.stellaris$saveDataAttachments(MutationState.ID, mutationState);
+
+                                    c.sendSuccess(Component.translatable("command.stellaris.mutation.state", entity.getName(), mutationState.progress()), false);
+                                    return c.success();
+                                })));
+
+
+        builder.addSubCommand(mutationCommand);
+    }
+
+
 
 }

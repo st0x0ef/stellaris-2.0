@@ -4,7 +4,11 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import org.exodusstudio.stellaris.Stellaris;
+import org.exodusstudio.stellaris.client.renderers.MutationRenderer;
 import org.exodusstudio.stellaris.common.items.RocketItem;
+import org.exodusstudio.stellaris.common.mutation.MutationLevelGetter;
+import org.exodusstudio.stellaris.common.mutation.MutationState;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -28,6 +32,14 @@ public abstract class HumanoidModelMixin {
                 && (state.rightHandItemStack.getItem() instanceof RocketItem || state.leftHandItemStack.getItem() instanceof RocketItem)) {
             this.rightArm.setRotation(stellaris$ROCKET_HOLD_X_ROT, 0.0F, 0.0F);
             this.leftArm.setRotation(stellaris$ROCKET_HOLD_X_ROT, 0.0F, 0.0F);
+
         }
+
+        // Apply mutation scaling to the model based on the mutation state
+        HumanoidModel<HumanoidRenderState> model = (HumanoidModel<HumanoidRenderState>) (Object) this;
+        MutationState mutationState = ((MutationLevelGetter) state).getMutationState();
+        MutationRenderer.apply(mutationState, model);
+
     }
+
 }

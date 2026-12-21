@@ -11,6 +11,7 @@ import org.exodusstudio.stellaris.Stellaris;
 import org.exodusstudio.stellaris.client.overlays.FadingHolder;
 import org.exodusstudio.stellaris.common.assistant.AssistantPlayerData;
 import org.exodusstudio.stellaris.common.infection.ParasitePlayerData;
+import org.exodusstudio.stellaris.common.mutation.MutationState;
 import org.exodusstudio.stellaris.common.utils.IdentifierUtils;
 import org.exodusstudio.stellaris.common.utils.MoonLoreUtils;
 import org.exodusstudio.stellaris.common.utils.RadiationUtils;
@@ -58,6 +59,10 @@ public class DataAttachmentRegistry {
             "parasite_data", () -> AttachmentType.builder(ParasitePlayerData::empty).serialize(ParasitePlayerData.CODEC.fieldOf("parasite_data")).copyOnDeath().build()
     );
 
+    private static final Supplier<AttachmentType<?>> MUTATION = ATTACHMENT_TYPES.register(
+            "mutation_state", () -> AttachmentType.builder(() -> MutationState.DEFAULT).serialize(MutationState.CODEC.fieldOf("mutation")).sync(MutationState.STREAM_CODEC).copyOnDeath().build()
+    );
+
 
 
     public static void register(IEventBus bus) {
@@ -68,6 +73,7 @@ public class DataAttachmentRegistry {
         ATTACHMENTS.put(AssistantPlayerData.KEY, ASSISTANT_DATA);
         ATTACHMENTS.put(ParasitePlayerData.KEY, PARASITE_DATA);
         ATTACHMENTS.put(RadiationUtils.RADIATION_BLOCKS_MAP_ID, RADIOACTIVE_BLOCKS_MAP);
+        ATTACHMENTS.put(MutationState.ID, MUTATION);
 
         ATTACHMENT_TYPES.register(bus);
     }

@@ -8,9 +8,13 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import org.exodusstudio.stellaris.Stellaris;
+import org.exodusstudio.stellaris.common.mutation.MutationState;
+import org.exodusstudio.stellaris.common.registries.DamageTypesRegistry;
 import org.exodusstudio.stellaris.platform.DataAttachmentsPlatform;
 
 import java.util.ArrayList;
@@ -94,8 +98,33 @@ public class RadiationUtils {
     }
 
     public static List<Pair<BlockPos, Float>> mapToPairList(Map<BlockPos, Float> map) {
-
         return map.entrySet().stream().map((e) -> Pair.of(e.getKey(), e.getValue())).toList();
+    }
+
+    public static void hurtEntity(LivingEntity entity, float radiationLevel) {
+        if (entity.level().isClientSide()) return;
+        ServerLevel serverLevel = (ServerLevel) entity.level();
+
+        if (radiationLevel > 0f) {
+            entity.hurtServer(serverLevel,
+                    DamageTypesRegistry.source(serverLevel, DamageTypesRegistry.RADIATION),
+                    radiationLevel * Stellaris.CONFIG.radiationConfig.radiationDamageMultiplier);
+
+
+            // We add radiation
+            MutationState mutationState = getMutationStateForEntity(entity);
+            mutationState = mutationState.advance(Stellaris.CONFIG.radiationConfig.mutationPerRadiationDamage * radiationLevel);
+            entity.stellaris$saveDataAttachments(MutationState.ID, mutationState);
+
+
+        }
+    }
+
+    public static MutationState getMutationStateForEntity(Entity entity) {
+        if (!entity.stellaris$hasDataAttachments(MutationState.ID)) {
+            entity.stellaris$saveDataAttachments(MutationState.ID, MutationState.DEFAULT);
+        }
+        return entity.stellaris$getDataAttachments(MutationState.ID, MutationState.class);
     }
 
 

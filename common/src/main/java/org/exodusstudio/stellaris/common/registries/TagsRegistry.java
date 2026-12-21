@@ -80,6 +80,7 @@ public class TagsRegistry {
         public static final TagKey<EntityType<?>> INFECTION_IMMUNE = addTag("infection_immune");
         public static final TagKey<EntityType<?>> NO_OXYGEN_NEEDED = addTag("no_oxygen_needed");
         public static final TagKey<EntityType<?>> RADIATION_IMMUNE = addTag("radiation_immune");
+        public static final TagKey<EntityType<?>> MUTATION_IMMUNE = addTag("mutation_immune");
 
         public static final TagKey<EntityType<?>> LUNAR_BOATS = addTag("lunar_boats");
 

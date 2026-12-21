@@ -4,9 +4,7 @@ import fr.tathan.exoconfig.common.infos.ConfigInfos;
 import fr.tathan.exoconfig.common.infos.ScreenInfos;
 import fr.tathan.exoconfig.common.post_validation.PostValidation;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.Identifier;
 import org.exodusstudio.stellaris.Stellaris;
-import org.exodusstudio.stellaris.common.utils.IdentifierUtils;
 import org.exodusstudio.stellaris.common.utils.IdentifierUtils;
 
 @ConfigInfos(modDisplayName = "Stellaris", name = "stellaris")
@@ -187,19 +185,23 @@ public class CommonConfig implements PostValidation {
 
 
     @ScreenInfos.InnerConfig
-    @ScreenInfos.Description(value = "config.stellaris.oxygenConfig.desc")
+    @ScreenInfos.Description(value = "config.stellaris.radiationConfig.desc")
     public RadiationConfig radiationConfig = new RadiationConfig();
 
     public static class RadiationConfig {
-        @ScreenInfos.Description(value = "config.stellaris.oxygenConfig.enableOxygenSystem.desc")
+        @ScreenInfos.Description(value = "config.stellaris.radiationConfig.enableRadiationSystem.desc")
         public boolean enableRadiationSystem = true;
 
 
-        @ScreenInfos.Description(value = "config.stellaris.oxygenConfig.oxygenDamageInterval.desc")
+
+        @ScreenInfos.Description(value = "config.stellaris.radiationConfig.radiationDamageInterval.desc")
         public int radiationDamageInterval = 80;
 
-        @ScreenInfos.Description(value = "config.stellaris.oxygenConfig.noOxygenDamage.desc")
+        @ScreenInfos.Description(value = "config.stellaris.radiationConfig.radiationDamageMultiplier.desc")
         public float radiationDamageMultiplier = 0.05f;
+
+        @ScreenInfos.Description(value = "config.stellaris.radiationConfig.mutationPerRadiationDamage.desc")
+        public float mutationPerRadiationDamage = 0.00001f;
 
         @ScreenInfos.Description(value = "config.stellaris.radiationConfig.radiationDetectionRadius.desc")
         public int radiationDetectionRadius = 5;

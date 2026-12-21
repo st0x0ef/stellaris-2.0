@@ -3,6 +3,7 @@
   "injected_interfaces": {
     "net/minecraft/world/level/chunk/ChunkAccess": ["org/exodusstudio/stellaris/common/oil/ChunkOilLevelGetter"],
     "net/minecraft/world/entity/Entity": ["org/exodusstudio/stellaris/common/entities/EntityDataAttachmentAccessor"],
-    "net/minecraft/world/entity/player/Player": ["org/exodusstudio/stellaris/common/utils/CustomPlayerData"]
+    "net/minecraft/world/entity/player/Player": ["org/exodusstudio/stellaris/common/utils/CustomPlayerData"],
+    "net/minecraft/client/renderer/entity/state/HumanoidRenderState": ["org/exodusstudio/stellaris/common/mutation/MutationLevelGetter"]
   }
 }

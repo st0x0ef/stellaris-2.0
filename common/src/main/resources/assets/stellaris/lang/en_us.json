@@ -579,6 +579,19 @@
   "config.stellaris.oxygenConfig.sprintOxygenDrainMultiplier.desc": "Multiplies the base oxygen drain while sprinting.",
   "config.stellaris.oxygenConfig.jetOxygenDrainMultiplier.desc": "Multiplies the base oxygen drain while the jetpack is firing.",
 
+  "config.stellaris.radiationConfig": "Radiation Settings",
+  "config.stellaris.enableRadiationSystem": "Enable Radiation System",
+  "config.stellaris.radiationDamageInterval": "Radiation Damage Interval",
+  "config.stellaris.radiationDamageMultiplier": "Radiation Damage Multiplier",
+  "config.stellaris.mutationPerRadiationDamage": "Mutation Per Radiation Damage",
+  "config.stellaris.radiationDetectionRadius": "Radiation Detection Radius",
+  "config.stellaris.radiationConfig.desc": "Settings related to the radiation system.",
+  "config.stellaris.radiationConfig.enableRadiationSystem.desc": "Enable or disable the radiation system.",
+  "config.stellaris.radiationConfig.radiationDamageInterval.desc": "How often (in ticks) radiation damage is applied.",
+  "config.stellaris.radiationConfig.radiationDamageMultiplier.desc": "Multiplier applied to radiation damage.",
+  "config.stellaris.radiationConfig.mutationPerRadiationDamage.desc": "Amount of mutation gained per point of radiation damage.",
+  "config.stellaris.radiationConfig.radiationDetectionRadius.desc": "Radius (in blocks) in which radiation is detected.",
+
   "config.stellaris.parasiteConfig.desc": "Settings related to the parasite infection system.",
   "config.stellaris.researchDelay": "Research Delay",
 
@@ -1054,6 +1067,7 @@
   "command.stellaris.radiation.header": "Radiation List",
   "command.stellaris.radiation.added": "Radiation source added at %s",
   "command.stellaris.radiation.air_block": "No block at %s",
+  "command.stellaris.mutation.state": "Current mutation state for %s : %s",
 
   "wiki.stellaris.items.description": "Learn about Items and Blocks.",
   "wiki.stellaris.machines.description": "Machines and their properties",

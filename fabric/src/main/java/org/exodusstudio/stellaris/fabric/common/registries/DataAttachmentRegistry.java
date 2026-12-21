@@ -16,6 +16,7 @@ import org.exodusstudio.stellaris.common.modules.rocket.RocketModule;
 import org.exodusstudio.stellaris.common.modules.rocket.RocketModules;
 import org.exodusstudio.stellaris.common.modules.space_suit.SpaceSuitModule;
 import org.exodusstudio.stellaris.common.modules.space_suit.SpaceSuitModules;
+import org.exodusstudio.stellaris.common.mutation.MutationState;
 import org.exodusstudio.stellaris.common.utils.IdentifierUtils;
 import org.exodusstudio.stellaris.common.utils.MoonLoreUtils;
 import org.exodusstudio.stellaris.common.utils.RadiationUtils;
@@ -38,6 +39,7 @@ public class DataAttachmentRegistry {
     public static final AttachmentType<AssistantPlayerData> ASSISTANT_DATA;
     public static final AttachmentType<ParasitePlayerData> PARASITE_DATA;
     public static final AttachmentType<List<Pair<BlockPos, Float>>> RADIOACTIVE_BLOCKS_MAP;
+    public static final AttachmentType<MutationState> MUTATION;
 
     public static void register() {
 
@@ -107,6 +109,15 @@ public class DataAttachmentRegistry {
                         .syncWith(RadiationUtils.RADIATION_BLOCK_MAP_STREAMCODEC, AttachmentSyncPredicate.all()) // only the player's own client needs the value for rendering
         );
 
+        MUTATION = AttachmentRegistry.create(
+                MutationState.ID,
+                builder -> builder
+                        .initializer(() -> MutationState.DEFAULT) // start with a default value like hunger
+                        .persistent(MutationState.CODEC) // persist across restarts
+                        .syncWith(MutationState.STREAM_CODEC, AttachmentSyncPredicate.all())
+                        .copyOnDeath() // only the player's own client needs the value for rendering
+        );
+
         ATTACHMENT_TYPES.put(OIL.identifier(), OIL);
         ATTACHMENT_TYPES.put(ROCKET_MODULES.identifier(), ROCKET_MODULES);
         ATTACHMENT_TYPES.put(SPACE_SUIT_MODULES.identifier(), SPACE_SUIT_MODULES);
@@ -116,6 +127,7 @@ public class DataAttachmentRegistry {
         ATTACHMENT_TYPES.put(ASSISTANT_DATA.identifier(), ASSISTANT_DATA);
         ATTACHMENT_TYPES.put(PARASITE_DATA.identifier(), PARASITE_DATA);
         ATTACHMENT_TYPES.put(RADIOACTIVE_BLOCKS_MAP.identifier(), RADIOACTIVE_BLOCKS_MAP);
+        ATTACHMENT_TYPES.put(MUTATION.identifier(), MUTATION);
 
     }
 
