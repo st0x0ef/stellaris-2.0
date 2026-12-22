@@ -603,6 +603,8 @@
   "config.stellaris.radiationConfig.radiationDetectionRadius.desc": "Radius (in blocks) in which radiation is detected.",
   "config.stellaris.radiationConfig.mutationEffectChance": "Mutation Effect Chance",
   "config.stellaris.radiationConfig.mutationEffectChance.desc": "Chance (1 in N) that a mutation effect is applied when radiation damage is received.",
+  "config.stellaris.radiationConfig.maxMutationFactor": "Max Mutation Factor",
+  "config.stellaris.radiationConfig.maxMutationFactor.desc": "The maximum factor body part can be affected by mutation.",
   "config.stellaris.parasiteConfig.desc": "Settings related to the parasite infection system.",
   "config.stellaris.researchDelay": "Research Delay",
 

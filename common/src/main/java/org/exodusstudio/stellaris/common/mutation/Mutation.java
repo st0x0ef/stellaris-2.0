@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import org.exodusstudio.stellaris.Stellaris;
 import org.exodusstudio.stellaris.common.utils.StellarisCodecs;
 import org.joml.Vector3f;
 
@@ -12,7 +13,7 @@ import java.util.Random;
 public record Mutation(Vector3f leftArmScale, Vector3f rightArmScale, Vector3f leftLegScale,
                        Vector3f rightLegScale, Vector3f headScale) {
 
-    public static final float MAX_FACTOR = 3.0f;
+    public static final float MAX_FACTOR = Stellaris.CONFIG.radiationConfig.maxMutationFactor;
 
 
     public static Mutation getDefaultMutation() {
