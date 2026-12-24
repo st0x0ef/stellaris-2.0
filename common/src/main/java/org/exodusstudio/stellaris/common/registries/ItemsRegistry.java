@@ -216,6 +216,7 @@ public final class ItemsRegistry {
     public static final RegistrySupplier<SpawnEggItem> HEART_OF_LUNA_SPAWN_EGG = item("heart_of_luna_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(EntityTypesRegistry.HEART_OF_LUNA.get())));
     public static final RegistrySupplier<SpawnEggItem> STAR_CRAWLER_BOSS_SPAWN_EGG = item("star_crawler_boss_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(EntityTypesRegistry.STAR_CRAWLER_BOSS.get())));
     public static final RegistrySupplier<SpawnEggItem> ALIEN_SPAWN_EGG = item("alien_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(EntityTypesRegistry.ALIEN.get())));
+    public static final RegistrySupplier<SpawnEggItem> MARTIAN_SCORPION_SPAWN_EGG = item("martian_scorpion_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(EntityTypesRegistry.MARTIAN_SCORPION.get())));
 
     // Mob drops
     public static final RegistrySupplier<Item> BLUE_PLASMA = item("blue_plasma");
@@ -223,6 +224,7 @@ public final class ItemsRegistry {
     public static final RegistrySupplier<Item> LUNAR_CRAWLER_SPIKE_CLUSTER = item("lunar_crawler_spike_cluster");
     public static final RegistrySupplier<Item> NEURAL_FIBER = item("neural_fiber");
     public static final RegistrySupplier<Item> NEURAL_TISSUE = item("neural_tissue");
+    public static final RegistrySupplier<Item> MARTIAN_SCORPION_TAIL = item("martian_scorpion_tail");
 
     /** Lunar Forest Items */
     public static final RegistrySupplier<Item> LUNAR_BOAT = item("lunar_boat", p -> new BoatItem((EntityType<? extends AbstractBoat>) EntityTypesRegistry.LUNAR_BOAT.get(), p));

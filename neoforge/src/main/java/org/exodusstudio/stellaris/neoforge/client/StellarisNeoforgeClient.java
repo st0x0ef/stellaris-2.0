@@ -152,6 +152,7 @@ public class StellarisNeoforgeClient {
         event.registerEntityRenderer(EntityTypesRegistry.HEART_OF_LUNA.get(), HeartOfLunaRenderer::new);
         event.registerEntityRenderer(EntityTypesRegistry.STAR_CRAWLER_BOSS.get(), StarCrawlerBossRenderer::new);
         event.registerEntityRenderer(EntityTypesRegistry.ALIEN.get(), AlienRenderer::new);
+        event.registerEntityRenderer(EntityTypesRegistry.MARTIAN_SCORPION.get(), MartianScorpionRenderer::new);
 
     }
 
@@ -173,6 +174,7 @@ public class StellarisNeoforgeClient {
         event.registerLayerDefinition(StarCrawlerBossModel.LAYER_LOCATION, StarCrawlerBossModel::createBodyLayer);
 
         event.registerLayerDefinition(AlienModel.LAYER_LOCATION, AlienModel::createBodyLayer);
+        event.registerLayerDefinition(MartianScorpionModel.LAYER_LOCATION, MartianScorpionModel::createBodyLayer);
         event.registerLayerDefinition(RocketLaunchPadModel.LAYER_LOCATION, RocketLaunchPadModel::createBodyLayer);
         event.registerLayerDefinition(PumpjackModel.LAYER_LOCATION, PumpjackModel::createBodyLayer);
 

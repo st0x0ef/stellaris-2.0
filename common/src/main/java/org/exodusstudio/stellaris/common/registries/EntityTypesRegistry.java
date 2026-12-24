@@ -76,6 +76,10 @@ public class EntityTypesRegistry {
         AlienEntity::new, MobCategory.CREATURE,
             builder -> builder.sized(0.75F, 2.5F));
 
+    public static final RegistrySupplier<EntityType<MartianScorpionEntity>> MARTIAN_SCORPION = register("martian_scorpion",
+        MartianScorpionEntity::new, MobCategory.MONSTER,
+            builder -> builder.sized(1.4F, 1.3F).clientTrackingRange(8));
+
     private static <T extends Entity> RegistrySupplier<EntityType<T>> register(String id, EntityType.EntityFactory<T> factory,
                                                                                MobCategory category,
                                                                                Function<EntityType.Builder<T>, EntityType.Builder<T>> builder) {

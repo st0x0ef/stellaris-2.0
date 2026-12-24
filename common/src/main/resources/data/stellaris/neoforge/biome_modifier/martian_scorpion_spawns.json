@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#stellaris:is_mars",
+  "spawners": {
+    "type": "stellaris:martian_scorpion",
+    "weight": 30,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

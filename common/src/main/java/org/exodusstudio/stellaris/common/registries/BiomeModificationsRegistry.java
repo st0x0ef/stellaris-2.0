@@ -15,6 +15,7 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.exodusstudio.stellaris.common.entities.mobs.BlueFishEntity;
 import org.exodusstudio.stellaris.common.entities.mobs.LunarParasiteEntity;
+import org.exodusstudio.stellaris.common.entities.mobs.MartianScorpionEntity;
 import org.exodusstudio.stellaris.common.world.ModPlacedFeatures;
 import org.exodusstudio.stellaris.common.world.constructed.StellarisOreFeatures;
 
@@ -102,6 +103,13 @@ public class BiomeModificationsRegistry {
                 BiomeModificationsRegistry::checkMoonMonsterSpawnRules
         );
 
+        SpawnPlacementsRegistry.register(
+                EntityTypesRegistry.MARTIAN_SCORPION,
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MartianScorpionEntity::checkMartianScorpionSpawnRules
+        );
+
         BiomeModifications.addProperties(context -> context.hasTag(TagsRegistry.BiomeTags.IS_MARS), ((_, mutable) -> {
             mutable.getGenerationProperties()
                     .addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, StellarisOreFeatures.MARS_ORE_IRON_SMALL.placedFeature())
@@ -109,6 +117,12 @@ public class BiomeModificationsRegistry {
                     .addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, StellarisOreFeatures.MARS_ORE_IRON_UPPER)
                     .addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, StellarisOreFeatures.MARS_ORE_THARSITE)
             ;
+
+            mutable.getSpawnProperties().addSpawn(
+                    MobCategory.MONSTER,
+                    new MobSpawnSettings.SpawnerData(EntityTypesRegistry.MARTIAN_SCORPION.get(), 1, 2),
+                    30
+            );
         }));
     }
 

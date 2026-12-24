@@ -214,6 +214,11 @@ public class StellarisClient {
         );
 
         EntityModelLayerRegistry.register(
+                MartianScorpionModel.LAYER_LOCATION,
+                MartianScorpionModel::createBodyLayer
+        );
+
+        EntityModelLayerRegistry.register(
                 RocketLaunchPadModel.LAYER_LOCATION,
                 RocketLaunchPadModel::createBodyLayer
         );

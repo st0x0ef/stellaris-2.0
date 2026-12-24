@@ -131,6 +131,7 @@ public final class StellarisFabricClient implements ClientModInitializer {
         EntityRenderers.register(EntityTypesRegistry.HEART_OF_LUNA.get(), HeartOfLunaRenderer::new);
         EntityRenderers.register(EntityTypesRegistry.STAR_CRAWLER_BOSS.get(), StarCrawlerBossRenderer::new);
         EntityRenderers.register(EntityTypesRegistry.ALIEN.get(), AlienRenderer::new);
+        EntityRenderers.register(EntityTypesRegistry.MARTIAN_SCORPION.get(), MartianScorpionRenderer::new);
     }
 
     private void registerFluidRenderers() {

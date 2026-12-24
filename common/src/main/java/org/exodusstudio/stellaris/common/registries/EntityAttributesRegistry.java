@@ -17,5 +17,6 @@ public class EntityAttributesRegistry {
         EntityAttributeRegistry.register(EntityTypesRegistry.HEART_OF_LUNA, org.exodusstudio.stellaris.common.entities.mobs.heartofluna.HeartOfLunaBossEntity::createAttributes);
         EntityAttributeRegistry.register(EntityTypesRegistry.STAR_CRAWLER_BOSS, StarCrawlerBossEntity::createAttributes);
         EntityAttributeRegistry.register(EntityTypesRegistry.ALIEN, AlienEntity::createAttributes);
+        EntityAttributeRegistry.register(EntityTypesRegistry.MARTIAN_SCORPION, MartianScorpionEntity::createAttributes);
     }
 }
