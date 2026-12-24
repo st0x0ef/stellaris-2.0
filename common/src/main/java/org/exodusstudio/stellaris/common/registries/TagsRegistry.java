@@ -18,8 +18,6 @@ public class TagsRegistry {
         public static final TagKey<Item> SPACE_SUIT = addTag("space_suit");
         public static final TagKey<Item> EDIBLE_IN_SPACE = addTag("edible_in_space");
 
-        public static final TagKey<Item> TITANIUM_INGOTS = addCTag("ingots/titanium");
-
         public static TagKey<Item> addTag(String path) {
             return TagKey.create(Registries.ITEM, IdentifierUtils.id(path));
         }

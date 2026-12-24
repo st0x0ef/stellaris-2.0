@@ -1,5 +1,6 @@
 package org.exodusstudio.stellaris.common.registries;
 
+import dev.architectury.tags.ConventionalTags;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -26,6 +27,6 @@ public class ArmorMaterialsRegistry {
             10,
             SoundEvents.ARMOR_EQUIP_GENERIC,
             2.0F, 0.0F,
-            TagsRegistry.ItemTags.TITANIUM_INGOTS,
+            ConventionalTags.Items.TITANIUM_INGOTS,
             ResourceKey.create(key, IdentifierUtils.id("space_suit")));
 }

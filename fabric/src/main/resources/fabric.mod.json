@@ -46,7 +46,7 @@
     "fabricloader": ">=0.18.5",
     "minecraft": ">=26.1.2",
     "java": ">=25",
-    "architectury": ">=20.1.16",
+    "architectury": ">=20.2.21",
     "fabric-api": "*",
     "exoconfig": ">=0.3.5",
     "potentials": ">=0.11.0",
