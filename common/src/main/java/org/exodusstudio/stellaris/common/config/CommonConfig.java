@@ -210,8 +210,16 @@ public class CommonConfig implements PostValidation {
         public int mutationEffectChance = 20;
 
         @ScreenInfos.Description(value = "config.stellaris.radiationConfig.maxMutationFactor.desc")
-        public float maxMutationFactor = 4.0f;
+        public float maxMutationFactor = 2.0f;
 
+        @ScreenInfos.Description(value = "config.stellaris.radiationConfig.radiationPropagationMultiplier.desc")
+        public float radiationPropagationMultiplier = 0.5f;
+
+        @ScreenInfos.Description(value = "config.stellaris.radiationConfig.radiationLevelThreshold.desc")
+        public int radiationLevelThreshold = 25;
+
+        @ScreenInfos.Description(value = "config.stellaris.radiationConfig.radiationPropagationChance.desc")
+        public int radiationPropagationChance = 1;
 
         @ScreenInfos.Description(value = "config.stellaris.radiationConfig.radiationDetectionRadius.desc")
         public int radiationDetectionRadius = 5;

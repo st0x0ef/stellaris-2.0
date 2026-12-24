@@ -11,7 +11,7 @@ import org.exodusstudio.stellaris.Stellaris;
 import org.exodusstudio.stellaris.client.overlays.FadingHolder;
 import org.exodusstudio.stellaris.common.assistant.AssistantPlayerData;
 import org.exodusstudio.stellaris.common.infection.ParasitePlayerData;
-import org.exodusstudio.stellaris.common.mutation.MutationState;
+import org.exodusstudio.stellaris.common.radiation.MutationState;
 import org.exodusstudio.stellaris.common.utils.IdentifierUtils;
 import org.exodusstudio.stellaris.common.utils.MoonLoreUtils;
 import org.exodusstudio.stellaris.common.utils.RadiationUtils;

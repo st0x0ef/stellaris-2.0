@@ -1,4 +1,4 @@
-package org.exodusstudio.stellaris.common.mutation;
+package org.exodusstudio.stellaris.common.radiation;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

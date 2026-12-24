@@ -104,6 +104,8 @@ public class LivingEntityMixin {
             return;
         }
 
+        //TODO add a way for players to be immune to radiation maybe with the space suit?
+
         if (stellaris$radiationCounter >= Stellaris.CONFIG.radiationConfig.radiationDamageInterval) {
             stellaris$radiationCounter = 0;
 

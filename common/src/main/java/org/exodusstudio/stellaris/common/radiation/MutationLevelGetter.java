@@ -1,4 +1,4 @@
-package org.exodusstudio.stellaris.common.mutation;
+package org.exodusstudio.stellaris.common.radiation;
 
 public interface MutationLevelGetter {
 

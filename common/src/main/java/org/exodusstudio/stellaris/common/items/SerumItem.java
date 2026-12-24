@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
-import org.exodusstudio.stellaris.common.mutation.MutationState;
+import org.exodusstudio.stellaris.common.radiation.MutationState;
 import org.exodusstudio.stellaris.common.registries.EffectsRegistry;
 import org.exodusstudio.stellaris.common.utils.RadiationUtils;
 

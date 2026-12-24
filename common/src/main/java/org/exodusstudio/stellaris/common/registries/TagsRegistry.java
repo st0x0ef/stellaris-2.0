@@ -48,6 +48,7 @@ public class TagsRegistry {
         public static final TagKey<Block> MARS_STONE_ORE_REPLACEABLE = addTag("mars_stone_ore_replaceables");
         public static final TagKey<Block> LARGE_ICICLE_REPLACEABLE = addTag("large_icicle_replaceables");
         public static final TagKey<Block> ICE_BIOME_ORE_REPLACEABLE = addTag("ice_biome_ore_replaceables");
+        public static final TagKey<Block> RADIATION_PROOF = addTag("radiation_proof");
 
         public static TagKey<Block> addTag(String path) {
             return TagKey.create(Registries.BLOCK, IdentifierUtils.id(path));

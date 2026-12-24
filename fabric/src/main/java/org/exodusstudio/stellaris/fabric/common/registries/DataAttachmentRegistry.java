@@ -16,7 +16,7 @@ import org.exodusstudio.stellaris.common.modules.rocket.RocketModule;
 import org.exodusstudio.stellaris.common.modules.rocket.RocketModules;
 import org.exodusstudio.stellaris.common.modules.space_suit.SpaceSuitModule;
 import org.exodusstudio.stellaris.common.modules.space_suit.SpaceSuitModules;
-import org.exodusstudio.stellaris.common.mutation.MutationState;
+import org.exodusstudio.stellaris.common.radiation.MutationState;
 import org.exodusstudio.stellaris.common.utils.IdentifierUtils;
 import org.exodusstudio.stellaris.common.utils.MoonLoreUtils;
 import org.exodusstudio.stellaris.common.utils.RadiationUtils;

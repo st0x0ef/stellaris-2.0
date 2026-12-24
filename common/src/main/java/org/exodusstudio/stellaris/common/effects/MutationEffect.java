@@ -5,7 +5,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import org.exodusstudio.stellaris.Stellaris;
-import org.exodusstudio.stellaris.common.mutation.MutationState;
+import org.exodusstudio.stellaris.common.radiation.MutationState;
 import org.exodusstudio.stellaris.common.utils.RadiationUtils;
 import org.exodusstudio.stellaris.common.utils.Utils;
 

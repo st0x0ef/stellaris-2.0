@@ -32,6 +32,7 @@
     "LivingEntityMixin",
     "NetherPortalMixin",
     "PlayerMixin",
+    "ServerLevelMixin",
     "StandingAndWallBlockItemMixin",
     "WeatheringCopperMixin",
     "gravity_modifier.AbstractArrowEntityMixin",

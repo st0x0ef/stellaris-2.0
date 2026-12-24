@@ -31,7 +31,6 @@ import org.exodusstudio.stellaris.common.items.space_suit.SpaceSuitChestplate;
 import org.exodusstudio.stellaris.common.items.space_suit.SpaceSuitHelmet;
 import org.exodusstudio.stellaris.common.items.space_suit.SpaceSuitLeggings;
 import org.exodusstudio.stellaris.common.items.tools.*;
-import org.exodusstudio.stellaris.common.modules.space_suit.SpaceSuitModule;
 import org.exodusstudio.stellaris.common.utils.IdentifierUtils;
 import org.exodusstudio.stellaris.platform.RegistryPlatform;
 import org.jetbrains.annotations.NotNull;
@@ -203,10 +202,10 @@ public final class ItemsRegistry {
             (p) -> new GeigerCounterItem(p.component(DataComponentsRegistry.GEIGER_COUNTER.get(),
                     new GeigerCounterComponent(GeigerCounterComponent.Type.TOTAL_RADIATION, 5)), 10));
 
-    public static final RegistrySupplier<SerumItem> SERUM = item("serum",
-            (p) -> new SerumItem(0.3f, p));
+    public static final RegistrySupplier<SerumItem> MUTATION_PILL = item("mutation_pill",
+            (p) -> new SerumItem(0.2f, p));
 
-    public static final RegistrySupplier<SerumItem> SUPER_SERUM = item("super_serum",
+    public static final RegistrySupplier<SerumItem> MUTATION_PILLS_BOTTLE = item("mutation_pills_bottle",
             (p) -> new SerumItem(1.0f, p));
 
 
