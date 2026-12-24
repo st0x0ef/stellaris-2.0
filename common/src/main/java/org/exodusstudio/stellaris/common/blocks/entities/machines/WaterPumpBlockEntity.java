@@ -28,7 +28,7 @@ public class WaterPumpBlockEntity extends BaseEnergyBlockEntity implements Fluid
 
     private final SingleFluidStorage waterTank = new SingleFluidStorage(1000, 0, 1000) {
         @Override
-        protected void onChange() {
+        public void onChange() {
             setChanged();
         }
 

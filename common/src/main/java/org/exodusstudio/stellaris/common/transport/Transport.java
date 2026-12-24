@@ -150,12 +150,11 @@ public final class Transport {
      * Resolves {@code medium}'s capability at a face, falling back through a pumpjack proxy.
      * <p>
      * When {@code medium} has a {@code rawGet} provider, that is tried first. This bypasses the
-     * NeoForge capability wrapper ({@code UniversalFluidHandler → NeoForgeFluidStorage}) whose
-     * simulate operations call {@code drain/fill(false)} inside a transaction, but our storage
-     * classes don't register rollback callbacks with the transaction, so the rollback is a no-op
-     * and every simulate check permanently mutates the tank. The raw provider returns the
-     * underlying {@code SingleFluidStorage} / {@code MultipleFluidStorage} directly, where
-     * {@code drain/fill(simulate=true)} is correctly side-effect-free.
+     * platform capability wrapper, whose simulate operations call {@code drain/fill(false)} inside a
+     * transaction that is then rolled back, so every simulate check would trigger {@code onChange}
+     * and sync the tank to nearby players. The raw provider returns the underlying
+     * {@code SingleFluidStorage} / {@code MultipleFluidStorage} directly, where
+     * {@code drain/fill(simulate=true)} is side-effect-free.
      */
     public static <S> S capability(Level level, BlockPos pos, Direction direction, TransportMedium<S> medium) {
         boolean useRaw = medium.rawGet != null && (DEFER_PASSTHROUGH || !TransactionHelper.isOpen());

@@ -47,7 +47,7 @@ public class DieselGeneratorBlockEntity extends BaseGeneratorBlockEntity impleme
 
         this.dieselTank = new SingleFluidStorage(10000, 10000, 0) {
             @Override
-            protected void onChange() {
+            public void onChange() {
                 setChanged();
                 List<ServerPlayer> players = Utils.getPlayersTrackingBlock(level, getBlockPos());
                 if (!players.isEmpty()) {

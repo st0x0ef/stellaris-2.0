@@ -45,7 +45,7 @@ side = "BOTH"
 [[dependencies.stellaris]]
 modId = "potentials"
 type = "required"
-versionRange = "[0.11.0,)"
+versionRange = "[0.12.0,)"
 ordering = "AFTER"
 side = "BOTH"
 

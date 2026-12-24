@@ -46,7 +46,7 @@ public abstract class BaseEnergyContainerBlockEntity extends BaseContainerBlockE
         super(type, pos, state);
         this.energyContainer = new EnergyStorage(EnergyUtil.scaled(initialMaxCapacity), EnergyUtil.scaled(initialMaxInsert), EnergyUtil.scaled(initialMaxExtract)) {
             @Override
-            protected void onChange() {
+            public void onChange() {
                 setChanged();
                 syncEnergy();
             }

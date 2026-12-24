@@ -49,7 +49,7 @@ public class PumpjackBlockEntity extends BaseEnergyContainerBlockEntity implemen
         resultTank = new SingleFluidStorage(10000, 0, 10000) {
 
             @Override
-            protected void onChange() {
+            public void onChange() {
                 setChanged();
                 List<ServerPlayer> players = Utils.getPlayersTrackingBlock(level, getBlockPos());
                 if (!players.isEmpty()) {

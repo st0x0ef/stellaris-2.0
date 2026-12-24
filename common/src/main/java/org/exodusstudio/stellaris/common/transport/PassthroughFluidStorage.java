@@ -36,11 +36,7 @@ public final class PassthroughFluidStorage implements UniversalFluidStorage {
         }
 
         FluidStack incoming = stack.copyWithAmount(capped);
-        SingleFluidStorage source = new SingleFluidStorage(capped, 0, capped) {
-            @Override
-            protected void onChange() {
-            }
-        };
+        SingleFluidStorage source = new SingleFluidStorage(capped, 0, capped);
         source.setFluidInTank(incoming);
 
         TransportGraph.Network network = TransportGraph.get(level, pos, TransportMedium.FLUID);

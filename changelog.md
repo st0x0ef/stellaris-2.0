@@ -2,3 +2,4 @@
 
 ## Changes
 - Bump required Architectury API version to 20.2.21+
+- Bump required Potentials version to 0.12.0+
