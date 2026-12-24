@@ -1,11 +1,15 @@
 package org.exodusstudio.stellaris.mixin;
 
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.level.Level;
 import org.exodusstudio.stellaris.common.items.CanItem;
+import org.exodusstudio.stellaris.common.registries.DataComponentsRegistry;
+import org.exodusstudio.stellaris.common.registries.EffectsRegistry;
 import org.exodusstudio.stellaris.common.registries.TagsRegistry;
 import org.exodusstudio.stellaris.common.utils.OxygenUtils;
 import org.spongepowered.asm.mixin.Mixin;
@@ -36,6 +40,14 @@ public class ConsumableMixin {
             if (!CanItem.hasDrink(entity)) {
                 cir.setReturnValue(false);
             }
+        }
+    }
+
+    @Inject(method = "onConsume", at = @At("HEAD"), cancellable = true)
+    public void stellaris$onConsumeRadioactive(Level level, LivingEntity user, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
+        if(stack.has(DataComponentsRegistry.RADIATION.get())) {
+            float radiationLevel = stack.get(DataComponentsRegistry.RADIATION.get());
+            user.addEffect(new MobEffectInstance(EffectsRegistry.getHolder(EffectsRegistry.MUTATION), (int) (radiationLevel * 0.1f)));
         }
     }
 }
