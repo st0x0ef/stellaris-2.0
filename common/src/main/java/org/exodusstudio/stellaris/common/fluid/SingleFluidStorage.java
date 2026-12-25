@@ -11,7 +11,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 
-public abstract class SingleFluidStorage implements UniversalFluidStorage {
+public class SingleFluidStorage implements UniversalFluidStorage {
 
     protected FluidStack stack;
     protected long capacity;
@@ -194,7 +194,5 @@ public abstract class SingleFluidStorage implements UniversalFluidStorage {
     public @NotNull Iterator<FluidStack> iterator() {
         return List.of(stack).iterator();
     }
-
-    abstract protected void onChange();
 
 }

@@ -45,7 +45,7 @@ public class FluidTankBlockEntity extends BaseContainerBlockEntity implements Fl
         super(BlockEntitiesRegistry.FLUID_TANK.get(), pos, state);
         fluidTank = new SingleFluidStorage(capacity) {
             @Override
-            protected void onChange() {
+            public void onChange() {
                 setChanged();
 
                 List<ServerPlayer> players = Utils.getPlayersTrackingBlock(level, getBlockPos());

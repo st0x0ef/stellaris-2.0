@@ -32,7 +32,7 @@ public abstract class BaseEnergyBlockEntity extends BlockEntity implements Energ
         super(type, pos, state);
         this.energyContainer = new EnergyStorage(EnergyUtil.scaled(maxCapacity), EnergyUtil.scaled(maxInput), EnergyUtil.scaled(maxOutput)) {
             @Override
-            protected void onChange() {
+            public void onChange() {
                 setChanged();
                 syncEnergy();
             }

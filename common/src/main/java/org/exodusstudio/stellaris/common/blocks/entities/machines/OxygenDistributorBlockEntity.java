@@ -68,7 +68,7 @@ public class OxygenDistributorBlockEntity extends BaseEnergyContainerBlockEntity
 
         this.oxygenTank = new SingleFluidStorage(OXYGEN_CAPACITY, OXYGEN_CAPACITY, 0) {
             @Override
-            protected void onChange() {
+            public void onChange() {
                 setChanged();
                 List<ServerPlayer> players = Utils.getPlayersTrackingBlock(level, getBlockPos());
                 if (!players.isEmpty()) {

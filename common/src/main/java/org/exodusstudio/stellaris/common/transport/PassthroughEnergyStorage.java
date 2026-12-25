@@ -31,11 +31,7 @@ public final class PassthroughEnergyStorage implements UniversalEnergyStorage {
             return 0;
         }
 
-        EnergyStorage source = new EnergyStorage(capped, 0, capped) {
-            @Override
-            protected void onChange() {
-            }
-        };
+        EnergyStorage source = new EnergyStorage(capped, 0, capped);
         source.setEnergyStored(capped);
 
         TransportGraph.Network network = TransportGraph.get(level, pos, TransportMedium.ENERGY);

@@ -52,7 +52,7 @@ public class FuelRefineryBlockEntity extends BaseEnergyContainerBlockEntity impl
         super(BlockEntitiesRegistry.FUEL_REFINERY.get(), pos, state);
         this.inputTank = new SingleFluidStorage(10000, 10000, 0) {
             @Override
-            protected void onChange() {
+            public void onChange() {
                 setChanged();
                 List<ServerPlayer> players = Utils.getPlayersTrackingBlock(level, getBlockPos());
                 if (!players.isEmpty()) {
@@ -70,7 +70,7 @@ public class FuelRefineryBlockEntity extends BaseEnergyContainerBlockEntity impl
 
         this.outputFuelTank = new SingleFluidStorage(10000, 0, 10000) {
             @Override
-            protected void onChange() {
+            public void onChange() {
                 setChanged();
                 List<ServerPlayer> players = Utils.getPlayersTrackingBlock(level, getBlockPos());
                 if (!players.isEmpty()) {
@@ -82,7 +82,7 @@ public class FuelRefineryBlockEntity extends BaseEnergyContainerBlockEntity impl
         };
         this.outputDieselTank = new SingleFluidStorage(10000, 0, 10000) {
             @Override
-            protected void onChange() {
+            public void onChange() {
                 setChanged();
                 List<ServerPlayer> players = Utils.getPlayersTrackingBlock(level, getBlockPos());
                 if (!players.isEmpty()) {

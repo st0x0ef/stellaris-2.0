@@ -40,10 +40,9 @@ public final class TransportMedium<S> {
     private final ToLongFunction<BlockState> throughput;
     /**
      * Optional fast path that fetches the raw storage directly from the block entity, bypassing
-     * any platform capability wrapper. On NeoForge, the wrapper converts {@code drain/fill(simulate=true)}
-     * into {@code drain/fill(false)} inside a transaction, but our storage classes don't register with
-     * NeoForge's transaction system so the rollback is a no-op — permanently mutating the tank on
-     * every simulate check. Going directly to the block entity avoids that wrapper entirely.
+     * any platform capability wrapper. The wrapper converts {@code drain/fill(simulate=true)} into
+     * {@code drain/fill(false)} inside a transaction that is then rolled back, which would trigger
+     * {@code onChange} and a sync on every simulate check.
      */
     final @Nullable BiFunction<BlockEntity, Direction, S> rawGet;
 

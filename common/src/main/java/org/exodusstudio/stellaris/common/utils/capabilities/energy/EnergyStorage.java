@@ -4,7 +4,7 @@ import com.fej1fun.potentials.energy.BaseEnergyStorage;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-public abstract class EnergyStorage extends BaseEnergyStorage {
+public class EnergyStorage extends BaseEnergyStorage {
 
     public EnergyStorage(int capacity, int maxReceive, int maxExtract) {
         super(capacity, maxReceive, maxExtract);
@@ -59,6 +59,4 @@ public abstract class EnergyStorage extends BaseEnergyStorage {
             this.energy = input.getInt("energy-" + name).get();
         }
     }
-
-    protected abstract void onChange();
 }

@@ -94,7 +94,7 @@ public class VacuumatorBlockEntity extends BaseEnergyContainerBlockEntity implem
 
         this.waterTank = new SingleFluidStorage(WATER_CAPACITY, 0, WATER_CAPACITY) {
             @Override
-            protected void onChange() {
+            public void onChange() {
                 setChanged();
                 List<ServerPlayer> players = Utils.getPlayersTrackingBlock(level, getBlockPos());
                 if (!players.isEmpty()) {
