@@ -110,6 +110,13 @@ public class BiomeModificationsRegistry {
                 MartianScorpionEntity::checkMartianScorpionSpawnRules
         );
 
+        SpawnPlacementsRegistry.register(
+                EntityTypesRegistry.MARTIAN_WALKER,
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules
+        );
+
         BiomeModifications.addProperties(context -> context.hasTag(TagsRegistry.BiomeTags.IS_MARS), ((_, mutable) -> {
             mutable.getGenerationProperties()
                     .addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, StellarisOreFeatures.MARS_ORE_IRON_SMALL.placedFeature())
@@ -122,6 +129,12 @@ public class BiomeModificationsRegistry {
                     MobCategory.MONSTER,
                     new MobSpawnSettings.SpawnerData(EntityTypesRegistry.MARTIAN_SCORPION.get(), 1, 2),
                     30
+            );
+
+            mutable.getSpawnProperties().addSpawn(
+                    MobCategory.MONSTER,
+                    new MobSpawnSettings.SpawnerData(EntityTypesRegistry.MARTIAN_WALKER.get(), 1, 3),
+                    100
             );
         }));
     }

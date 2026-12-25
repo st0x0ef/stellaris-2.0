@@ -153,6 +153,7 @@ public class StellarisNeoforgeClient {
         event.registerEntityRenderer(EntityTypesRegistry.STAR_CRAWLER_BOSS.get(), StarCrawlerBossRenderer::new);
         event.registerEntityRenderer(EntityTypesRegistry.ALIEN.get(), AlienRenderer::new);
         event.registerEntityRenderer(EntityTypesRegistry.MARTIAN_SCORPION.get(), MartianScorpionRenderer::new);
+        event.registerEntityRenderer(EntityTypesRegistry.MARTIAN_WALKER.get(), MartianWalkerRenderer::new);
 
     }
 
@@ -175,6 +176,7 @@ public class StellarisNeoforgeClient {
 
         event.registerLayerDefinition(AlienModel.LAYER_LOCATION, AlienModel::createBodyLayer);
         event.registerLayerDefinition(MartianScorpionModel.LAYER_LOCATION, MartianScorpionModel::createBodyLayer);
+        event.registerLayerDefinition(MartianWalkerModel.LAYER_LOCATION, MartianWalkerModel::createBodyLayer);
         event.registerLayerDefinition(RocketLaunchPadModel.LAYER_LOCATION, RocketLaunchPadModel::createBodyLayer);
         event.registerLayerDefinition(PumpjackModel.LAYER_LOCATION, PumpjackModel::createBodyLayer);
 

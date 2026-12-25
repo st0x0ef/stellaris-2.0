@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.equipment.ArmorMaterials;
 import org.exodusstudio.stellaris.common.data.space_station.SpaceStationRecipe;
 import org.exodusstudio.stellaris.common.items.*;
@@ -184,6 +185,8 @@ public final class ItemsRegistry {
 
     // Foods
     public static final RegistrySupplier<Item> MOON_BERRIES = item("moon_berries", (p) -> new Item(p.food(Foods.GLOW_BERRIES).useItemDescriptionPrefix()));
+    public static final RegistrySupplier<Item> MARTIAN_MEAT = item("martian_meat", (p) -> new Item(p.food(Foods.BEEF, Consumables.SPIDER_EYE)));
+    public static final RegistrySupplier<Item> COOKED_MARTIAN_MEAT = item("cooked_martian_meat", (p) -> new Item(p.food(Foods.COOKED_BEEF)));
 
     // Fluids
     public static final RegistrySupplier<ArchitecturyBucketItem> HYDROGEN_BUCKET = item("hydrogen_bucket", properties -> new ArchitecturyBucketItem(FluidsRegistry.HYDROGEN_STILL, properties.stacksTo(1)));
@@ -217,6 +220,7 @@ public final class ItemsRegistry {
     public static final RegistrySupplier<SpawnEggItem> STAR_CRAWLER_BOSS_SPAWN_EGG = item("star_crawler_boss_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(EntityTypesRegistry.STAR_CRAWLER_BOSS.get())));
     public static final RegistrySupplier<SpawnEggItem> ALIEN_SPAWN_EGG = item("alien_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(EntityTypesRegistry.ALIEN.get())));
     public static final RegistrySupplier<SpawnEggItem> MARTIAN_SCORPION_SPAWN_EGG = item("martian_scorpion_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(EntityTypesRegistry.MARTIAN_SCORPION.get())));
+    public static final RegistrySupplier<SpawnEggItem> MARTIAN_WALKER_SPAWN_EGG = item("martian_walker_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(EntityTypesRegistry.MARTIAN_WALKER.get())));
 
     // Mob drops
     public static final RegistrySupplier<Item> BLUE_PLASMA = item("blue_plasma");

@@ -18,5 +18,6 @@ public class EntityAttributesRegistry {
         EntityAttributeRegistry.register(EntityTypesRegistry.STAR_CRAWLER_BOSS, StarCrawlerBossEntity::createAttributes);
         EntityAttributeRegistry.register(EntityTypesRegistry.ALIEN, AlienEntity::createAttributes);
         EntityAttributeRegistry.register(EntityTypesRegistry.MARTIAN_SCORPION, MartianScorpionEntity::createAttributes);
+        EntityAttributeRegistry.register(EntityTypesRegistry.MARTIAN_WALKER, MartianWalkerEntity::createAttributes);
     }
 }

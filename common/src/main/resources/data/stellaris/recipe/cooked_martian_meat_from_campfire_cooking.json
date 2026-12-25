@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "stellaris:martian_meat",
+  "result": {
+    "id": "stellaris:cooked_martian_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

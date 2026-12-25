@@ -203,6 +203,8 @@
   "item.stellaris.titanium_hoe": "Titanium Hoe",
 
   "item.stellaris.moon_berries": "Moon Berries",
+  "item.stellaris.martian_meat": "Raw Martian Meat",
+  "item.stellaris.cooked_martian_meat": "Cooked Martian Meat",
 
   "item.stellaris.desh_block": "Desh Block",
   "item.stellaris.desh_slab": "Desh Slab",
@@ -365,6 +367,7 @@
   "item.stellaris.star_crawler_boss_spawn_egg": "Star Crawler Boss Spawn Egg",
   "item.stellaris.alien_spawn_egg": "Alien Spawn Egg",
   "item.stellaris.martian_scorpion_spawn_egg": "Martian Scorpion Spawn Egg",
+  "item.stellaris.martian_walker_spawn_egg": "Martian Walker Spawn Egg",
   "item.stellaris.space_farm": "Space Farm",
 
   "entity.stellaris.alien": "Alien",
@@ -687,6 +690,7 @@
   "entity.stellaris.star_crawler": "Star Crawler",
   "entity.stellaris.star_crawler_boss": "Star Crawler Mother",
   "entity.stellaris.martian_scorpion": "Martian Scorpion",
+  "entity.stellaris.martian_walker": "Martian Walker",
 
 
   "stat.stellaris.rocket_launched": "Rocket Launched",
