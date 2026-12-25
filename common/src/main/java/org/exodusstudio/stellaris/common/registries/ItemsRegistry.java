@@ -189,9 +189,8 @@ public final class ItemsRegistry {
     public static final RegistrySupplier<CanItem> BIG_YELLOW_CAN = item("big_yellow_can", (p) -> new CanItem(p, 20));
 
     // Radiation Containers
-    public static final RegistrySupplier<TooltipItem> SMALL_RADIATION_CONTAINER = item("radiation_containe_small", new Item.Properties().stacksTo(64)
-            .component(DataComponentsRegistry.RADIATION_HOLDER.get(), new RadiationHolderComponent(1000.0f)),
-            (p) -> new TooltipItem(p).addComponentTooltip(DataComponentsRegistry.RADIATION_HOLDER.get(), (s, v) ->
+    public static final RegistrySupplier<TooltipItem> SMALL_RADIATION_CONTAINER = item("radiation_container_small",
+            (p) -> new TooltipItem(p.component(DataComponentsRegistry.RADIATION_HOLDER.get(), new RadiationHolderComponent(1000.0f))).addComponentTooltip(DataComponentsRegistry.RADIATION_HOLDER.get(), (s, v) ->
                 Component.translatable("tooltip.item.stellaris.radiation_container", v.radiationContained(), v.maxRadiation()).withStyle(ChatFormatting.DARK_GRAY)
             ));
 
@@ -202,11 +201,11 @@ public final class ItemsRegistry {
             (p) -> new GeigerCounterItem(p.component(DataComponentsRegistry.GEIGER_COUNTER.get(),
                     new GeigerCounterComponent(GeigerCounterComponent.Type.TOTAL_RADIATION, 5)), 10));
 
-    public static final RegistrySupplier<SerumItem> MUTATION_PILL = item("mutation_pill",
-            (p) -> new SerumItem(0.2f, p));
+    public static final RegistrySupplier<MutationPillItem> MUTATION_PILL = item("mutation_pill",
+            (p) -> new MutationPillItem(0.2f, p));
 
-    public static final RegistrySupplier<SerumItem> MUTATION_PILLS_BOTTLE = item("mutation_pills_bottle",
-            (p) -> new SerumItem(1.0f, p));
+    public static final RegistrySupplier<MutationPillItem> MUTATION_PILLS_BOTTLE = item("mutation_pills_bottle",
+            (p) -> new MutationPillItem(1.0f, p));
 
 
     // Foods

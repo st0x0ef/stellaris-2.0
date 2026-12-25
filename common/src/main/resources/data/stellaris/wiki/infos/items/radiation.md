@@ -17,9 +17,17 @@ Mutation will affect :
 - And more...
 
 **Cure for mutation**
-To cure mutation, you need to craft a [ref=stellaris:items/serum]Serum[ref] and inject it.
+To cure mutation, you need to craft a **Mutation Pill** and take it.
 
-[item=stellaris:serum onlyIcon]
+[item=stellaris:mutation_pill]
 
+This will cure 20% of your mutation. You can take multiple pills to cure more.
+
+You can also use a **Mutation Pills Bottle** to cure 100% of your mutation.
+
+[item=stellaris:mutation_pills_bottle]
+
+
+This is a mutated zombie. It is a very dangerous creature that can be found in areas with high radiation.
 [image=stellaris:textures/wiki/mutated_zombie width=95 height=150]
 

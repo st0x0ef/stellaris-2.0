@@ -1,8 +1,11 @@
 package org.exodusstudio.stellaris.common.effects;
 
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import org.exodusstudio.stellaris.Stellaris;
 import org.exodusstudio.stellaris.common.radiation.MutationState;
@@ -23,7 +26,21 @@ public class MutationEffect extends MobEffect {
         mutationState = mutationState.advance(Stellaris.CONFIG.radiationConfig.mutationProgressStep);
         entity.stellaris$saveDataAttachments(MutationState.ID, mutationState);
 
+        if(mutationState.progress() >= 0.2 && mutationState.progress() < 0.5) {
+            applyEffect(MobEffects.WEAKNESS, entity, 60, 0);
+        } else if(mutationState.progress() >= 0.5 && mutationState.progress() < 0.8) {
+            applyEffect(MobEffects.DARKNESS, entity, 60, 0);
+        } else if(mutationState.progress() >= 0.8) {
+            applyEffect(MobEffects.NAUSEA, entity, 100, 2);
+        }
+
         return true;
+    }
+
+    private void applyEffect(Holder<MobEffect> effect, LivingEntity entity, int duration, int amplifier) {
+        if(!entity.hasEffect(effect)) {
+            entity.addEffect(new MobEffectInstance(effect, duration, amplifier));
+        }
     }
 
     @Override

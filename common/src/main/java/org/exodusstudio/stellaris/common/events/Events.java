@@ -16,6 +16,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -49,8 +51,10 @@ import org.exodusstudio.stellaris.common.network.packets.BlenderSyncerPacket;
 import org.exodusstudio.stellaris.common.network.packets.ElectrolyzerSyncerPacket;
 import org.exodusstudio.stellaris.common.network.packets.FuelRefinerySyncerPacket;
 import org.exodusstudio.stellaris.common.network.packets.RecipeSyncerPacket;
+import org.exodusstudio.stellaris.common.radiation.MutationState;
 import org.exodusstudio.stellaris.common.registries.BlocksRegistry;
 import org.exodusstudio.stellaris.common.registries.DataComponentsRegistry;
+import org.exodusstudio.stellaris.common.registries.EffectsRegistry;
 import org.exodusstudio.stellaris.common.registries.RecipesRegistry;
 import org.exodusstudio.stellaris.common.utils.ModuleUtils;
 import org.exodusstudio.stellaris.common.utils.RadiationUtils;
@@ -109,13 +113,27 @@ public class Events {
 
         EntityEvent.LIVING_HURT.register((entity, source, amount) ->
                 (StarCrawlerBossIntroManager.shouldProtect(entity, source)
-                        || StarCrawlerBossDeathManager.shouldProtect(
-                        entity,
-                        source
-                ))
+                        || StarCrawlerBossDeathManager.shouldProtect(entity,source))
                         ? EventResult.interruptFalse()
                         : EventResult.pass()
         );
+
+        EntityEvent.LIVING_HURT.register((entity, source, amount) -> {
+
+            if(source.getEntity() == null && source.getDirectEntity() == null) {
+                return EventResult.pass();
+            }
+
+            Entity sourceEntity = source.getEntity() != null ? source.getEntity() : source.getDirectEntity();
+
+            MutationState mutationState = RadiationUtils.getMutationStateForEntity(sourceEntity);
+
+            int effectDuration = (int) mutationState.progress() * 20 * 10;
+
+            entity.addEffect(new MobEffectInstance(EffectsRegistry.getHolder(EffectsRegistry.MUTATION), effectDuration, 0));
+
+            return EventResult.pass();
+        });
 
         EntityEvent.LIVING_DEATH.register((entity, source) -> {
             if (entity instanceof ServerPlayer serverPlayer) {

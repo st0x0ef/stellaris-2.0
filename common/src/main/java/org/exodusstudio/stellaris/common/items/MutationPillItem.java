@@ -18,11 +18,11 @@ import org.exodusstudio.stellaris.common.utils.RadiationUtils;
 
 import java.util.function.Consumer;
 
-public class SerumItem extends Item {
+public class MutationPillItem extends Item {
 
     private float progressToRemove;
 
-    public SerumItem(float progressToRemove, Properties properties) {
+    public MutationPillItem(float progressToRemove, Properties properties) {
         super(properties);
         this.progressToRemove = progressToRemove;
 
@@ -38,6 +38,7 @@ public class SerumItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
 
         removeProgress(player);
+        player.getItemInHand(hand).shrink(1);
 
         return super.use(level, player, hand);
     }
@@ -45,6 +46,7 @@ public class SerumItem extends Item {
     public InteractionResult interactLivingEntity(final ItemStack itemStack, final Player player, final LivingEntity target, final InteractionHand type) {
 
         removeProgress(target);
+        itemStack.shrink(1);
 
         return InteractionResult.PASS;
     }
