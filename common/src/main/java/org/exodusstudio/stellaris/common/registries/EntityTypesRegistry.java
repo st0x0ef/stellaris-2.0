@@ -8,6 +8,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
+import net.minecraft.world.phys.Vec3;
 import org.exodusstudio.stellaris.Stellaris;
 import org.exodusstudio.stellaris.common.entities.alien.AlienEntity;
 import org.exodusstudio.stellaris.common.entities.mobs.*;
@@ -82,7 +83,7 @@ public class EntityTypesRegistry {
 
     public static final RegistrySupplier<EntityType<MartianWalkerEntity>> MARTIAN_WALKER = register("martian_walker",
         MartianWalkerEntity::new, MobCategory.MONSTER,
-            builder -> builder.sized(1.2F, 1.7F).eyeHeight(1.25F).clientTrackingRange(8));
+            builder -> builder.sized(1.2F, 1.7F).eyeHeight(1.25F).passengerAttachments(new Vec3(0.0D, 1.5D, 0.2D)).clientTrackingRange(8));
 
     private static <T extends Entity> RegistrySupplier<EntityType<T>> register(String id, EntityType.EntityFactory<T> factory,
                                                                                MobCategory category,

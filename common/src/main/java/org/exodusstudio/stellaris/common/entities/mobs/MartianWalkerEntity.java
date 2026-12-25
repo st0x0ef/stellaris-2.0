@@ -3,6 +3,8 @@ package org.exodusstudio.stellaris.common.entities.mobs;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
@@ -12,11 +14,15 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 public class MartianWalkerEntity extends Monster {
     private static final byte CLIENT_EVENT_ATTACK = 70;
     private static final int ATTACK_HIT_TICK = 8;
+    private static final float RIDDEN_SPEED_MULTIPLIER = 0.75F;
 
     public final AnimationState attackAnimationState = new AnimationState();
 
@@ -42,6 +48,42 @@ public class MartianWalkerEntity extends Monster {
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (this.isVehicle() || player.isSecondaryUseActive() || this.getTarget() != null) {
+            return super.mobInteract(player, hand);
+        }
+
+        if (!this.level().isClientSide() && player.startRiding(this)) {
+            this.setPersistenceRequired();
+        }
+
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public @Nullable LivingEntity getControllingPassenger() {
+        return this.getFirstPassenger() instanceof Player player ? player : super.getControllingPassenger();
+    }
+
+    @Override
+    protected void tickRidden(Player player, Vec3 travelVector) {
+        super.tickRidden(player, travelVector);
+
+        this.setRot(player.getYRot(), player.getXRot() * 0.5F);
+        this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
+    }
+
+    @Override
+    protected Vec3 getRiddenInput(Player player, Vec3 travelVector) {
+        return new Vec3(player.xxa * 0.5F, 0.0D, player.zza <= 0.0F ? player.zza * 0.25F : player.zza);
+    }
+
+    @Override
+    protected float getRiddenSpeed(Player player) {
+        return (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED) * RIDDEN_SPEED_MULTIPLIER;
     }
 
     @Override
