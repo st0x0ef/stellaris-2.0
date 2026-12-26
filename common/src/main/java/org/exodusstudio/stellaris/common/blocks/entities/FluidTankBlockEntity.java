@@ -145,7 +145,7 @@ public class FluidTankBlockEntity extends BaseContainerBlockEntity implements Fl
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return getItem(slot).isEmpty() && FluidContainerSlot.accepts(stack, slot == 1);
+        return getItem(slot).isEmpty() && (slot == 1 ? FluidContainerSlot.canBeFilled(stack, fluidTank.getFluidInTank(0).getFluid()) : FluidContainerSlot.accepts(stack));
     }
 
     @Override

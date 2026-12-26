@@ -11,6 +11,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluids;
 import org.exodusstudio.stellaris.common.blocks.entities.machines.VacuumatorBlockEntity;
 import org.exodusstudio.stellaris.common.menus.base.EnergyUsageMenu;
 import org.exodusstudio.stellaris.common.menus.base.EnergyUsageSync;
@@ -48,7 +49,7 @@ public class VacuumatorMenu extends AbstractContainerMenu implements EnergyUsage
         addSlot(new SpecificTagsSlot(container, VacuumatorBlockEntity.CAN_SLOT, 82, 58, TagsRegistry.ItemTags.CAN));
         addSlot(new ResultSlot(container, VacuumatorBlockEntity.RESULT_SLOT, 38, 70));
 
-        addSlot(new FluidContainerSlot(container, VacuumatorBlockEntity.FLUID_CONTAINER_SLOT, 146, 42, true));
+        addSlot(new FluidContainerSlot(container, VacuumatorBlockEntity.FLUID_CONTAINER_SLOT, 146, 42, () -> Fluids.WATER));
         addSlot(new ResultSlot(container, VacuumatorBlockEntity.FILLED_CONTAINER_SLOT, 146, 76));
 
         addPlayerHotbar(inventory);

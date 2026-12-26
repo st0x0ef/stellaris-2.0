@@ -36,7 +36,7 @@ public class OxygenDistributorMenu extends BaseContainer implements EnergyUsageM
         this.energyUsage = EnergyUsageSync.create(this.entity, playerInventory);
 
         this.addSlot(new SpecificFluidContainerSlot(inventory, FluidsRegistry.OXYGEN_STILL.get(), OxygenDistributorBlockEntity.INPUT_SLOT, 48, 40, false));
-        this.addSlot(new FluidContainerSlot(inventory, OxygenDistributorBlockEntity.OUTPUT_SLOT, 48, 74, true));
+        this.addSlot(new FluidContainerSlot(inventory, OxygenDistributorBlockEntity.OUTPUT_SLOT, 48, 74, FluidsRegistry.OXYGEN_STILL::get));
     }
 
     public OxygenDistributorBlockEntity getBlockEntity() {

@@ -6,37 +6,49 @@ import dev.architectury.fluid.FluidStack;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import org.exodusstudio.stellaris.common.fluid.FluidUtil;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.function.Supplier;
 
 
 public class FluidContainerSlot extends Slot {
 
-    private final boolean emptyOnly;
+    private final @Nullable Supplier<Fluid> filledWith;
 
-    public FluidContainerSlot(Container container, int slot, int x, int y, boolean emptyOnly) {
+    public FluidContainerSlot(Container container, int slot, int x, int y) {
+        this(container, slot, x, y, null);
+    }
+
+    public FluidContainerSlot(Container container, int slot, int x, int y, @Nullable Supplier<Fluid> filledWith) {
         super(container, slot, x, y);
-        this.emptyOnly = emptyOnly;
+        this.filledWith = filledWith;
     }
 
     @Override
     public boolean mayPlace(ItemStack stack) {
-        return accepts(stack, emptyOnly);
+        return filledWith == null ? accepts(stack) : canBeFilled(stack, filledWith.get());
     }
 
-    public static boolean accepts(ItemStack stack, boolean emptyOnly) {
-        UniversalFluidStorage fluidStorage = Capabilities.Fluid.ITEM.getCapability(stack);
+    public static boolean accepts(ItemStack stack) {
+        return Capabilities.Fluid.ITEM.getCapability(stack) != null;
+    }
+
+    public static boolean canBeFilled(ItemStack stack, Fluid fluid) {
+        UniversalFluidStorage fluidStorage = FluidUtil.getItemFluidStorage(stack);
         if (fluidStorage == null) {
             return false;
         }
 
-        if (emptyOnly) {
-            for (FluidStack fluidStack : fluidStorage) {
-                if (fluidStack.isEmpty()) {
-                    return true;
-                }
+        for (int tank = 0; tank < fluidStorage.getTanks(); tank++) {
+            FluidStack stored = fluidStorage.getFluidInTank(tank);
+            if (stored.isEmpty() || (fluid == Fluids.EMPTY || stored.getFluid().isSame(fluid)) && stored.getAmount() < fluidStorage.getTankCapacity(tank)) {
+                return true;
             }
-            return false;
         }
-        return true;
+        return false;
     }
 
     @Override
