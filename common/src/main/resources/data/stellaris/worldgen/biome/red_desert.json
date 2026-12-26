@@ -2,14 +2,15 @@
   "attributes": {
     "minecraft:gameplay/snow_golem_melts": true,
     "minecraft:visual/sky_color": "#d09a6e",
-    "minecraft:visual/fog_color": "#c08a62"
+    "minecraft:visual/fog_color": "#c08a62",
+    "stellaris:gameplay/sandstorm": true
   },
   "carvers": [
     "minecraft:cave",
     "minecraft:cave_extra_underground",
     "minecraft:canyon"
   ],
-  "downfall": 0,
+  "downfall": 0.4,
   "effects": {
     "water_color": "#3f76e4"
   },
@@ -26,7 +27,7 @@
     [],
     []
   ],
-  "has_precipitation": false,
+  "has_precipitation": true,
   "spawn_costs": {
     "stellaris:martian_walker": {
       "energy_budget": 0.015,
@@ -34,5 +35,5 @@
     }
   },
   "spawners": {},
-  "temperature": 2
+  "temperature": 0.6
 }

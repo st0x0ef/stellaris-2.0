@@ -8,6 +8,8 @@
     "client.BossHealthOverlayAccessor",
     "client.CameraMixin",
     "client.CustomItemModelRenderer",
+    "client.CustomWeatherMixin",
+    "client.CustomWeatherMixin$WeatherRenderStateMixin",
     "client.GuiMixin",
     "client.HeartOfLunaCameraEffectsMixin",
     "client.HumanoidModelMixin",

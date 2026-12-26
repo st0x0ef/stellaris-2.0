@@ -23,6 +23,14 @@
       }
     ]
   },
+  "wind": {
+    "sounds": [
+      {
+        "name": "stellaris:wind",
+        "stream": false
+      }
+    ]
+  },
   "beep": {
     "subtitle": "subtitles.stellaris.beep",
     "sounds": [
@@ -40,7 +48,6 @@
       }
     ]
   },
-
   "blender_end": {
     "sounds": [
       {
@@ -51,13 +58,12 @@
   },
   "blender_loop": {
     "sounds": [
-        {
-          "name": "stellaris:blender_loop",
-          "stream": false
-        }
+      {
+        "name": "stellaris:blender_loop",
+        "stream": false
+      }
     ]
   },
-
   "sonic_boom": {
     "subtitle": "subtitles.stellaris.sonic_boom",
     "sounds": [

@@ -43,6 +43,8 @@ public class SoundRegistry {
     public static final RegistrySupplier<SoundEvent> BLENDER_START = registerSound("blender_start");
     public static final RegistrySupplier<SoundEvent> BLENDER_END = registerSound("blender_end");
 
+    public static final RegistrySupplier<SoundEvent> WIND = registerSound("wind");
+
 
     public static RegistrySupplier<SoundEvent> registerSound(String key) {
         return SOUNDS.register(key, () -> SoundEvent.createVariableRangeEvent(IdentifierUtils.id(key)));
