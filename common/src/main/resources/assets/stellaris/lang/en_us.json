@@ -372,7 +372,9 @@
   "item.stellaris.antenna": "Antenna",
   "item.stellaris.space_station_blueprint": "Space Station Blueprint",
   "item.stellaris.geiger_counter_tier_1": "Tier 1 Geiger Counter",
-  "item.stellaris.radioactive_waste": "Radioactive Waste",
+  "item.stellaris.radiation_waste": "Radioactive Waste",
+  "item.stellaris.radiation_container": "Radiation Container",
+  "item.stellaris.radiation_container_small": "Small Radiation Container",
   "item.stellaris.serum": "Serum",
   "item.stellaris.super_serum": "Super Serum",
 

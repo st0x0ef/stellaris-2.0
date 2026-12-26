@@ -194,7 +194,7 @@ public final class ItemsRegistry {
                 Component.translatable("tooltip.item.stellaris.radiation_container", v.radiationContained(), v.maxRadiation()).withStyle(ChatFormatting.DARK_GRAY)
             ));
 
-    public static final RegistrySupplier<Item> TEST_RADIATION_WASTE = item("test_radiation_waste",
+    public static final RegistrySupplier<Item> RADIATION_WASTE = item("radiation_waste",
             (p) -> new Item(p.component(DataComponentsRegistry.RADIATION.get(), 100f)));
 
     public static final RegistrySupplier<GeigerCounterItem> GEIGER_COUNTER_TIER_1 = item("geiger_counter_tier_1",
