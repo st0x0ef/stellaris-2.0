@@ -134,9 +134,25 @@ public class FluidsRegistry {
     public static final RegistrySupplier<FlowingFluid> ASTRUM_LIQUIDUS_STILL = FLUIDS.register("astrum_liquidus", () -> new ArchitecturyFlowingFluid.Source(ASTRUM_LIQUIDUS_ATTRIBUTES));
 
 
+    public static final ArchitecturyFluidAttributes BIOFLUX_ATTRIBUTES = SimpleArchitecturyFluidAttributes.ofSupplier(() -> FluidsRegistry.BIOFLUX_FLOWING, () -> FluidsRegistry.BIOFLUX_STILL)
+            .blockSupplier(() -> BlocksRegistry.BIOFLUX)
+            .bucketItem(() -> Optional.of(ItemsRegistry.BIOFLUX_BUCKET.get()))
+            .slopeFindDistance(4)
+            .dropOff(1)
+            .tickDelay(8)
+            .explosionResistance(100.0F)
+            .convertToSource(false)
+            .sourceTexture(IdentifierUtils.id("block/fluids/bioflux_still"))
+            .flowingTexture(IdentifierUtils.id("block/fluids/bioflux_flow"));
+
+    public static final RegistrySupplier<FlowingFluid> BIOFLUX_FLOWING = FLUIDS.register("flowing_bioflux", () -> new ArchitecturyFlowingFluid.Flowing(BIOFLUX_ATTRIBUTES));
+    public static final RegistrySupplier<FlowingFluid> BIOFLUX_STILL = FLUIDS.register("bioflux", () -> new ArchitecturyFlowingFluid.Source(BIOFLUX_ATTRIBUTES));
+
+
     public static final Set<ArchitecturyFluidAttributes> WATER_LIKE_ATTRIBUTES = Set.of(
             BLUE_LIQUID_ATTRIBUTES,
             ASTRUM_LIQUIDUS_ATTRIBUTES,
+            BIOFLUX_ATTRIBUTES,
             OIL_ATTRIBUTES,
             DIESEL_ATTRIBUTES,
             FUEL_ATTRIBUTES,
@@ -151,6 +167,7 @@ public class FluidsRegistry {
         FLUIDS_INFOS.add(FUEL_ATTRIBUTES);
         FLUIDS_INFOS.add(BLUE_LIQUID_ATTRIBUTES);
         FLUIDS_INFOS.add(ASTRUM_LIQUIDUS_ATTRIBUTES);
+        FLUIDS_INFOS.add(BIOFLUX_ATTRIBUTES);
         FLUIDS_INFOS.add(DIESEL_ATTRIBUTES);
         FLUIDS_INFOS.add(OIL_ATTRIBUTES);
     }

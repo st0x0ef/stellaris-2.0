@@ -88,6 +88,8 @@ public class FluidInfosRegistry {
                 new FluidInfos(GUISprites.WATER_OVERLAY, Component.translatable("fluid.stellaris.blue_liquid")));
         registerBoth(FluidsRegistry.ASTRUM_LIQUIDUS_STILL.get(), FluidsRegistry.ASTRUM_LIQUIDUS_FLOWING.get(),
                 new FluidInfos(GUISprites.WATER_OVERLAY, Component.translatable("fluid.stellaris.astrum_liquidus")));
+        registerBoth(FluidsRegistry.BIOFLUX_STILL.get(), FluidsRegistry.BIOFLUX_FLOWING.get(),
+                new FluidInfos(GUISprites.BIOFLUX_OVERLAY, Component.translatable("fluid.stellaris.bioflux")));
         registerBoth(Fluids.WATER, Fluids.FLOWING_WATER,
                 new FluidInfos(GUISprites.WATER_OVERLAY,  Component.translatable("fluid.stellaris.water" )));
         register(Fluids.EMPTY,

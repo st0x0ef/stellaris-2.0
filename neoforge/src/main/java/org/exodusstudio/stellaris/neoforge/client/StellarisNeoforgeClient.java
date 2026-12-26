@@ -247,5 +247,12 @@ public class StellarisNeoforgeClient {
                 null,
                 null
         ), FluidsRegistry.DIESEL_STILL, FluidsRegistry.FLOWING_DIESEL);
+
+        event.register(new FluidModel.Unbaked(
+                new Material(IdentifierUtils.id("block/fluids/bioflux_still")),
+                new Material(IdentifierUtils.id("block/fluids/bioflux_flow")),
+                null,
+                null
+        ), FluidsRegistry.BIOFLUX_STILL, FluidsRegistry.BIOFLUX_FLOWING);
     }
 }

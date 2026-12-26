@@ -5,6 +5,7 @@
   "tag.item.c.buckets.hydrogen": "Hydrogen Buckets",
   "tag.item.c.buckets.blue_liquid": "Blue Liquid Buckets",
   "tag.item.c.buckets.astrum_liquidus": "Astrum Liquidus Buckets",
+  "tag.item.c.buckets.bioflux": "Bioflux Buckets",
   "tag.item.c.ingots.desh": "Desh Ingots",
   "tag.item.c.ingots.novite": "Novite Ingots",
   "tag.item.c.ingots.titanium": "Titanium Ingots",
@@ -165,6 +166,7 @@
   "item.stellaris.casus_astrum_grass": "Casus Astrum Grass",
   "item.stellaris.casus_astrum_dirt": "Casus Astrum Dirt",
   "item.stellaris.astrum_liquidus_bucket": "Astrum Liquidus Bucket",
+  "item.stellaris.bioflux_bucket": "Bioflux Bucket",
 
   "item.stellaris.dark_cobblestone": "Dark Cobblestone",
   "item.stellaris.dark_infected_dirt": "Dark Infected Dirt",
@@ -395,6 +397,8 @@
   "fluid.stellaris.flowing_blue_liquid": "Blue Liquid",
   "fluid.stellaris.astrum_liquidus": "Astrum Liquidus",
   "fluid.stellaris.flowing_astrum_liquidus": "Astrum Liquidus",
+  "fluid.stellaris.bioflux": "Bioflux",
+  "fluid.stellaris.flowing_bioflux": "Bioflux",
   "fluid.stellaris.water": "Water",
 
   "block.stellaris.blender_proxy": "Blender",
@@ -419,6 +423,7 @@
   "block.stellaris.diesel": "Diesel",
   "block.stellaris.blue_liquid": "Blue Liquid",
   "block.stellaris.astrum_liquidus": "Astrum Liquidus",
+  "block.stellaris.bioflux": "Bioflux",
 
   "biome.stellaris.burnt_forest": "Burnt Forest",
   "biome.stellaris.lunar_blue_lake": "Lunar Blue Lake",

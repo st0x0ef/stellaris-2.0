@@ -195,6 +195,7 @@ public final class ItemsRegistry {
     public static final RegistrySupplier<ArchitecturyBucketItem> DIESEL_BUCKET = item("diesel_bucket", properties -> new ArchitecturyBucketItem(FluidsRegistry.DIESEL_STILL, properties.stacksTo(1)));
     public static final RegistrySupplier<ArchitecturyBucketItem> BLUE_LIQUID_BUCKET = item("blue_liquid_bucket", properties -> new ArchitecturyBucketItem(FluidsRegistry.BLUE_LIQUID_STILL, properties.stacksTo(1)));
     public static final RegistrySupplier<ArchitecturyBucketItem> ASTRUM_LIQUIDUS_BUCKET = item("astrum_liquidus_bucket", properties -> new ArchitecturyBucketItem(FluidsRegistry.ASTRUM_LIQUIDUS_STILL, properties.stacksTo(1)));
+    public static final RegistrySupplier<ArchitecturyBucketItem> BIOFLUX_BUCKET = item("bioflux_bucket", properties -> new ArchitecturyBucketItem(FluidsRegistry.BIOFLUX_STILL, properties.stacksTo(1)));
     public static final RegistrySupplier<FluidCellItem> FLUID_CELL = item("fluid_cell", properties -> new FluidCellItem(properties, 3000));
 
     // Crafting items

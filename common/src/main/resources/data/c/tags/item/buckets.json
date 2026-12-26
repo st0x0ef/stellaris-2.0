@@ -6,6 +6,7 @@
     "#c:buckets/diesel",
     "#c:buckets/hydrogen",
     "#c:buckets/blue_liquid",
-    "#c:buckets/astrum_liquidus"
+    "#c:buckets/astrum_liquidus",
+    "#c:buckets/bioflux"
   ]
 }

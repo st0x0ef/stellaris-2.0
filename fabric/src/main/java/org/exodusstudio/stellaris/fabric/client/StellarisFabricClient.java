@@ -172,6 +172,13 @@ public final class StellarisFabricClient implements ClientModInitializer {
                 new Material(IdentifierUtils.id("block/fluids/oxygen_overlay")),
                 null));
 
+        FluidRenderingRegistry.register(FluidsRegistry.BIOFLUX_STILL.get(), FluidsRegistry.BIOFLUX_FLOWING.get(), new FluidModel.Unbaked(
+                new Material(IdentifierUtils.id("block/fluids/bioflux_still")),
+                new Material(IdentifierUtils.id("block/fluids/bioflux_flow")),
+                null,
+                null
+        ));
+
         FluidRenderingRegistry.register(FluidsRegistry.DIESEL_STILL.get(), FluidsRegistry.FLOWING_DIESEL.get(), new FluidModel.Unbaked(
                 new Material(IdentifierUtils.id("block/fluids/diesel_still")),
                 new Material(IdentifierUtils.id("block/fluids/diesel_flow")),
