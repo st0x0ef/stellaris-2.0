@@ -25,8 +25,8 @@ public class FluidTankMenu extends BaseContainer {
         this.inventory = container;
         this.blockEntity = entity;
 
-        addSlot(new FluidContainerSlot(inventory, 0, 52, 50, false)); // INSERT
-        addSlot(new FluidContainerSlot(inventory, 1, 112, 50, true)); // EXTRACT
+        addSlot(new FluidContainerSlot(inventory, 0, 52, 50)); // INSERT
+        addSlot(new FluidContainerSlot(inventory, 1, 112, 50, () -> entity.getFluidTank().getFluidInTank(0).getFluid())); // EXTRACT
     }
 
     public FluidTankBlockEntity getBlockEntity() {

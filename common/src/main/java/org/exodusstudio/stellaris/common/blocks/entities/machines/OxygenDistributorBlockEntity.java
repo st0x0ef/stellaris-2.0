@@ -236,7 +236,7 @@ public class OxygenDistributorBlockEntity extends BaseEnergyContainerBlockEntity
 
         return switch (slot) {
             case INPUT_SLOT -> SpecificFluidContainerSlot.accepts(stack, FluidsRegistry.OXYGEN_STILL.get(), false);
-            case OUTPUT_SLOT -> FluidContainerSlot.accepts(stack, true);
+            case OUTPUT_SLOT -> FluidContainerSlot.canBeFilled(stack, FluidsRegistry.OXYGEN_STILL.get());
             default -> false;
         };
     }

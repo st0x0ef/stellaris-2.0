@@ -166,7 +166,7 @@ public class VacuumatorBlockEntity extends BaseEnergyContainerBlockEntity implem
         return switch (i) {
             case FOOD_SLOT -> isFood(itemStack) && !itemStack.is(TagsRegistry.ItemTags.CAN);
             case CAN_SLOT -> itemStack.is(TagsRegistry.ItemTags.CAN);
-            case FLUID_CONTAINER_SLOT -> getItem(i).isEmpty() && FluidContainerSlot.accepts(itemStack, true);
+            case FLUID_CONTAINER_SLOT -> getItem(i).isEmpty() && FluidContainerSlot.canBeFilled(itemStack, Fluids.WATER);
             default -> false;
         };
     }
