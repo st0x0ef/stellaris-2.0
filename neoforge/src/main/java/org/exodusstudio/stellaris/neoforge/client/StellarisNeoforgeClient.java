@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.StandingSignRenderer;
 import net.minecraft.client.renderer.entity.BoatRenderer;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.api.distmarker.Dist;
@@ -154,6 +155,7 @@ public class StellarisNeoforgeClient {
         event.registerEntityRenderer(EntityTypesRegistry.ALIEN.get(), AlienRenderer::new);
         event.registerEntityRenderer(EntityTypesRegistry.MARTIAN_SCORPION.get(), MartianScorpionRenderer::new);
         event.registerEntityRenderer(EntityTypesRegistry.MARTIAN_WALKER.get(), MartianWalkerRenderer::new);
+        event.registerEntityRenderer(EntityTypesRegistry.BIOFLUX_PROJECTILE.get(), NoopRenderer::new);
 
     }
 

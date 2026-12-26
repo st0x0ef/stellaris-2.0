@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.StandingSignRenderer;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.exodusstudio.stellaris.client.StellarisClient;
@@ -133,6 +134,7 @@ public final class StellarisFabricClient implements ClientModInitializer {
         EntityRenderers.register(EntityTypesRegistry.ALIEN.get(), AlienRenderer::new);
         EntityRenderers.register(EntityTypesRegistry.MARTIAN_SCORPION.get(), MartianScorpionRenderer::new);
         EntityRenderers.register(EntityTypesRegistry.MARTIAN_WALKER.get(), MartianWalkerRenderer::new);
+        EntityRenderers.register(EntityTypesRegistry.BIOFLUX_PROJECTILE.get(), NoopRenderer::new);
     }
 
     private void registerFluidRenderers() {

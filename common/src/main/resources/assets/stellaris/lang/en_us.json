@@ -42,6 +42,8 @@
   "death.attack.stellaris.corrosion.player": "%1$s corroded away while fighting %2$s",
   "death.attack.stellaris.infection": "%1$s succumbed to the infection",
   "death.attack.stellaris.infection.player": "%1$s succumbed to the infection while fighting %2$s",
+  "death.attack.stellaris.bioflux": "%1$s was splattered with bioflux by %2$s",
+  "death.attack.stellaris.bioflux.item": "%1$s was splattered with bioflux by %2$s using %3$s",
   "jade.stellaris.flag_owner": "Placed by %s",
   "jade.stellaris.energy_generation": "Generating: %s FE/t",
   "jade.stellaris.energy_usage": "Using: %s FE/t",
@@ -167,6 +169,7 @@
   "item.stellaris.casus_astrum_dirt": "Casus Astrum Dirt",
   "item.stellaris.astrum_liquidus_bucket": "Astrum Liquidus Bucket",
   "item.stellaris.bioflux_bucket": "Bioflux Bucket",
+  "item.stellaris.bioflux_gun": "Bioflux Gun",
 
   "item.stellaris.dark_cobblestone": "Dark Cobblestone",
   "item.stellaris.dark_infected_dirt": "Dark Infected Dirt",
@@ -696,6 +699,7 @@
   "entity.stellaris.star_crawler_boss": "Star Crawler Mother",
   "entity.stellaris.martian_scorpion": "Martian Scorpion",
   "entity.stellaris.martian_walker": "Martian Walker",
+  "entity.stellaris.bioflux_projectile": "Bioflux",
 
 
   "stat.stellaris.rocket_launched": "Rocket Launched",
@@ -709,6 +713,7 @@
   "key.stellaris.rocket_start": "Start Rocket",
   "key.stellaris.jet_switch_mode": "Switch Jet Mode",
   "key.stellaris.night_vision": "Enable Night Vision",
+  "key.stellaris.bioflux_shot_size": "Change Bioflux Shot Size",
 
   "planet.stellaris.moon": "Moon",
   "planet.stellaris.mars": "Mars",
@@ -948,6 +953,9 @@
   "tooltip.stellaris.space_station.ingredient_tag": "- %sx Any %s",
   "tooltip.stellaris.space_station.accepts_tag": "Accepts any item in %s",
 
+  "tooltip.item.stellaris.bioflux_gun.ammo": "Uses the Bioflux stored in your Fluid Cells",
+  "tooltip.item.stellaris.bioflux_gun.shot_size": "Bioflux per shot: %s mB",
+  "tooltip.item.stellaris.bioflux_gun.switch": "Press %s to change the amount",
   "tooltip.item.stellaris.fluid_cell.content": "%s : %s / %s",
   "tooltip.item.stellaris.fluid_cell.empty": "%s: 0 / %s",
   "tooltip.item.stellaris.fluid_tank.content": "%s : %s / %s",
@@ -1025,6 +1033,8 @@
   "message.stellaris.antenna.no_break_permission": "You don't have permission to break this antenna.",
   "message.stellaris.friends_list.use_on_antenna": "Right click this on an antenna.",
   "message.stellaris.oil_finder.found": "Found Oil %smb",
+  "message.stellaris.bioflux_gun.empty": "You need a Fluid Cell filled with Bioflux",
+  "message.stellaris.bioflux_gun.shot_size": "Bioflux per shot: %s mB",
 
   "command.stellaris.player_only": "This command needs to be run by a player",
   "command.stellaris.player_not_found": "Player not found!",

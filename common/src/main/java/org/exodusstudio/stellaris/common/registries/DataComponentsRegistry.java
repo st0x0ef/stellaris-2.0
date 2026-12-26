@@ -69,6 +69,9 @@ public class DataComponentsRegistry {
     public static final RegistrySupplier<DataComponentType<Boolean>> NIGHT_VISION =
             register("night_vision", builder -> builder.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
 
+    public static final RegistrySupplier<DataComponentType<Integer>> BIOFLUX_SHOT_SIZE =
+            register("bioflux_shot_size", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
 
     private static <T> RegistrySupplier<DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builderOperator) {
         return DATA_COMPONENT_TYPE.register(name, () -> builderOperator.apply(DataComponentType.builder()).build());

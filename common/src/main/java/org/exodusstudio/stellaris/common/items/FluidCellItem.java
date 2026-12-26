@@ -8,12 +8,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
 import org.exodusstudio.stellaris.common.fluid.FluidUtil;
 import org.exodusstudio.stellaris.common.registries.DataComponentsRegistry;
 import org.exodusstudio.stellaris.common.registries.FluidsRegistry;
@@ -69,6 +71,38 @@ public class FluidCellItem extends Item implements FluidProvider.ITEM {
     private static boolean isOxygen(FluidStack fluidStack) {
         return fluidStack.getFluid().isSame(FluidsRegistry.OXYGEN_STILL.get())
                 || fluidStack.getFluid().isSame(FluidsRegistry.OXYGEN_FLOWING.get());
+    }
+
+    public static long getStoredAmount(ItemStack stack, Fluid fluid) {
+        if (!(stack.getItem() instanceof FluidCellItem)) {
+            return 0;
+        }
+
+        FluidStack stored = FluidUtil.readStoredFluid(stack, DataComponentsRegistry.FLUID_LIST.get(), 0);
+        return stored.getFluid().isSame(fluid) ? stored.getAmount() : 0;
+    }
+
+    public static long drainFromInventory(Player player, int slot, long amount) {
+        Inventory inventory = player.getInventory();
+        ItemStack cellStack = inventory.getItem(slot);
+        ItemStack single = cellStack.copyWithCount(1);
+        UniversalFluidItemStorage storage = ((FluidCellItem) single.getItem()).getFluidTank(single);
+        if (storage == null) {
+            return 0;
+        }
+
+        FluidStack stored = storage.getFluidInTank(0);
+        long drainedAmount = storage.drain(stored.copyWithAmount(Math.min(amount, stored.getAmount())), false).getAmount();
+        ItemStack drained = storage.getContainer().copy();
+        if (cellStack.getCount() == 1) {
+            inventory.setItem(slot, drained);
+        } else {
+            cellStack.shrink(1);
+            if (!inventory.add(drained)) {
+                player.drop(drained, false);
+            }
+        }
+        return drainedAmount;
     }
 
     @Override

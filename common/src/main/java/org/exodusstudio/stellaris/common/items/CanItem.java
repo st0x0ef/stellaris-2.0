@@ -1,7 +1,5 @@
 package org.exodusstudio.stellaris.common.items;
 
-import com.fej1fun.potentials.fluid.UniversalFluidItemStorage;
-import dev.architectury.fluid.FluidStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -20,8 +18,6 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluids;
 import org.exodusstudio.stellaris.Stellaris;
-import org.exodusstudio.stellaris.common.fluid.FluidUtil;
-import org.exodusstudio.stellaris.common.registries.DataComponentsRegistry;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -131,12 +127,7 @@ public class CanItem extends Item {
     }
 
     private static boolean hasWaterForCan(ItemStack stack) {
-        if (!(stack.getItem() instanceof FluidCellItem)) {
-            return false;
-        }
-
-        FluidStack fluid = FluidUtil.readStoredFluid(stack, DataComponentsRegistry.FLUID_LIST.get(), 0);
-        return fluid.getFluid().isSame(Fluids.WATER) && fluid.getAmount() >= Stellaris.CONFIG.foodConfig.fluidCellWaterPerCan;
+        return FluidCellItem.getStoredAmount(stack, Fluids.WATER) >= Stellaris.CONFIG.foodConfig.fluidCellWaterPerCan;
     }
 
     private static void useDrink(Level level, LivingEntity entity) {
@@ -144,7 +135,7 @@ public class CanItem extends Item {
             if (entity instanceof Player player && !player.hasInfiniteMaterials()) {
                 int slot = findWaterCellSlot(player);
                 if (slot != -1) {
-                    drinkFromCell(player, slot);
+                    FluidCellItem.drainFromInventory(player, slot, Stellaris.CONFIG.foodConfig.fluidCellWaterPerCan);
                 }
             }
             return;
@@ -155,26 +146,5 @@ public class CanItem extends Item {
         potionStack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).onConsume(level, entity, potionStack, null);
         if (entity instanceof Player player)
             entity.setItemInHand(hand, ItemUtils.createFilledResult(potionStack, player, new ItemStack(Items.GLASS_BOTTLE)));
-    }
-
-    private static void drinkFromCell(Player player, int slot) {
-        Inventory inventory = player.getInventory();
-        ItemStack cellStack = inventory.getItem(slot);
-        ItemStack single = cellStack.copyWithCount(1);
-        UniversalFluidItemStorage storage = ((FluidCellItem) single.getItem()).getFluidTank(single);
-        if (storage == null) {
-            return;
-        }
-
-        storage.drain(FluidStack.create(Fluids.WATER, Stellaris.CONFIG.foodConfig.fluidCellWaterPerCan), false);
-        ItemStack drained = storage.getContainer().copy();
-        if (cellStack.getCount() == 1) {
-            inventory.setItem(slot, drained);
-        } else {
-            cellStack.shrink(1);
-            if (!inventory.add(drained)) {
-                player.drop(drained, false);
-            }
-        }
     }
 }

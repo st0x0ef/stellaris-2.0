@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import org.exodusstudio.stellaris.Stellaris;
 import org.exodusstudio.stellaris.common.entities.vehicles.RocketEntity;
+import org.exodusstudio.stellaris.common.items.BiofluxGunItem;
 import org.exodusstudio.stellaris.common.items.modules.space_suit.NightVisionModuleItem;
 import org.exodusstudio.stellaris.common.items.space_suit.SpaceSuitBoots;
 import org.exodusstudio.stellaris.common.keybinds.KeyVariables;
@@ -68,6 +69,9 @@ public class KeyHandlerPacket implements CustomPacketPayload {
                     break;
                 case "night_vision":
                     NightVisionModuleItem.switchNightVision(player);
+                    break;
+                case "switch_bioflux_shot_size":
+                    BiofluxGunItem.switchShotSize(player);
                     break;
                 default:
                     KeyVariables.setKeyVariable(packet.key, player.getUUID(), packet.condition);
