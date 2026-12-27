@@ -7,10 +7,7 @@ import fr.tathan.exoconfig.common.loader.ConfigsRegistry;
 import fr.tathan.exoconfig.platform.PlatformClientHelper;
 import net.minecraft.client.model.object.boat.BoatModel;
 import org.exodusstudio.stellaris.Stellaris;
-import org.exodusstudio.stellaris.client.cinematic.StarCrawlerBossIntroController;
-import org.exodusstudio.stellaris.client.cinematic.StarCrawlerBossIntroRenderer;
-import org.exodusstudio.stellaris.client.cinematic.StarCrawlerBossDeathController;
-import org.exodusstudio.stellaris.client.cinematic.StarCrawlerBossDeathRenderer;
+import org.exodusstudio.stellaris.client.cinematic.*;
 import org.exodusstudio.stellaris.client.debug.OxygenDebugRenderer;
 import org.exodusstudio.stellaris.client.effects.ParasiteCameraShake;
 import org.exodusstudio.stellaris.client.events.ClientEvents;
@@ -18,6 +15,9 @@ import org.exodusstudio.stellaris.client.overlays.*;
 import org.exodusstudio.stellaris.client.registry.BoatModelLayerRegistry;
 import org.exodusstudio.stellaris.client.registry.FluidInfosRegistry;
 import org.exodusstudio.stellaris.client.renderers.blender.BlenderBlockModel;
+import org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaHud;
+import org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaParticles;
+import org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaScreenEffects;
 import org.exodusstudio.stellaris.common.compats.rei.REICompat;
 import org.exodusstudio.stellaris.client.registry.KeyMappingsRegistry;
 import org.exodusstudio.stellaris.client.renderers.rover.RoverModel;
@@ -117,10 +117,10 @@ public class StellarisClient {
         );
 
         StarCrawlerBossHud.init();
-        org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaHud.init();
-        org.exodusstudio.stellaris.client.cinematic.HeartOfLunaCinematic.init();
-        org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaParticles.init();
-        org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaScreenEffects.init();
+        HeartOfLunaHud.init();
+        HeartOfLunaCinematic.init();
+        HeartOfLunaParticles.init();
+        HeartOfLunaScreenEffects.init();
         StarCrawlerBossIntroRenderer.init();
         StarCrawlerBossDeathRenderer.init();
     }

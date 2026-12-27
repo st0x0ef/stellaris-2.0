@@ -27,6 +27,7 @@
     "CropGrowsMixin",
     "EntityMixin",
     "FireMixin",
+    "LeavesBlockMixin",
     "LevelWeatherMixin",
     "LivingEntityMixin",
     "NetherPortalMixin",

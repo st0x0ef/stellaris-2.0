@@ -9,6 +9,7 @@ import dev.architectury.registry.ReloadListenerRegistry;
 import fr.tathan.exoconfig.common.loader.ConfigsRegistry;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.PackType;
+import org.exodusstudio.stellaris.client.weather.CustomWeatherRegistry;
 import org.exodusstudio.stellaris.common.data.space_station.SpaceStationData;
 import org.exodusstudio.stellaris.common.data.wiki.WikiEntryPack;
 import org.exodusstudio.stellaris.common.config.CommonConfig;
@@ -48,6 +49,7 @@ public final class Stellaris {
         CONFIG = ConfigsRegistry.getInstance().registerConfig(new CommonConfig(), CONFIG);
 
         RecipesRegistry.register();
+        CustomWeatherRegistry.init();
 
         NetworkRegistry.init();
         FluidsRegistry.init();

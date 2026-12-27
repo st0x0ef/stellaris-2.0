@@ -6,7 +6,6 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -17,19 +16,16 @@ import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
-import org.exodusstudio.stellaris.Stellaris;
-import org.exodusstudio.stellaris.client.weather.SandstormWeatherGetter;
-import org.exodusstudio.stellaris.common.registries.SoundRegistry;
+import org.exodusstudio.stellaris.client.weather.CustomWeather;
+import org.exodusstudio.stellaris.client.weather.CustomWeatherGetter;
+import org.exodusstudio.stellaris.client.weather.CustomWeatherRegistry;
 import org.exodusstudio.stellaris.common.utils.IdentifierUtils;
-import org.exodusstudio.stellaris.common.world.attribute.EnvironmentAttributesRegistry;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -58,6 +54,11 @@ public abstract class CustomWeatherMixin {
                                                                                      int bottomY, int topY, int z, int lightCoords, float partialTicks);
 
     @Shadow
+    protected abstract WeatherEffectRenderer.ColumnInstance createRainColumnInstance(RandomSource random, int ticks, int x,
+                                                                                     int bottomY, int topY, int z, int lightCoords, float partialTicks);
+
+
+    @Shadow
     protected abstract void renderInstances(final VertexConsumer builder, final List<WeatherEffectRenderer.ColumnInstance> columns, final Vec3 cameraPos, final float maxAlpha, final int radius, final float intensity);
 
     @Shadow
@@ -69,16 +70,21 @@ public abstract class CustomWeatherMixin {
 
         int lightCoords = LevelRenderer.getLightCoords(level, mutablePos.set(x, lightSampleY, z));
 
-        Boolean sandstormEntry = level.environmentAttributes().getValue(EnvironmentAttributesRegistry.SANDSTORM.get(), mutablePos);
 
-        //Inverse logic for test
-        if (!sandstormEntry) {
+        CustomWeather currentWeather = CustomWeatherRegistry.getCurrentWeather(level, mutablePos);
 
-            SandstormWeatherGetter sandstormGetter = (SandstormWeatherGetter) renderState;
+        if(currentWeather != null) {
+            CustomWeatherGetter sandstormGetter = (CustomWeatherGetter) renderState;
 
-            sandstormGetter.stellaris$getSandstorms().add(this.createSandstormColumnInstance(random, ticks, x, y0, y1, z, lightCoords, partialTicks));
+            sandstormGetter.stellaris$setCurrentCustomWeather(currentWeather);
 
+            switch (currentWeather.getColumnType()) {
+                case CUSTOM -> sandstormGetter.stellaris$customWeatherColumns().add(currentWeather.createColumnInstance(random, ticks, x, y0, y1, z, lightCoords, partialTicks));
+                case RAIN -> sandstormGetter.stellaris$customWeatherColumns().add(createRainColumnInstance(random, ticks, x, y0, y1, z, lightCoords, partialTicks));
+                case SNOW -> sandstormGetter.stellaris$customWeatherColumns().add(createSnowColumnInstance(random, ticks, x, y0, y1, z, lightCoords, partialTicks));
+            }
         }
+
     }
 
     @ModifyVariable(
@@ -88,14 +94,13 @@ public abstract class CustomWeatherMixin {
                     shift = At.Shift.AFTER
             ),
             name = "precipitation")
-    private Biome.Precipitation stellaris$modifyPrecipitation(Biome.Precipitation precipitation, @Local(argsOnly = true) Level level, @Local(name = "mutablePos") BlockPos.MutableBlockPos mutablePos
+    private Biome.Precipitation stellaris$modifyPrecipitation(Biome.Precipitation precipitation, @Local(name = "renderState") WeatherRenderState renderState, @Local(argsOnly = true) Level level, @Local(name = "mutablePos") BlockPos.MutableBlockPos mutablePos
     ) {
-        boolean sandstorm = level.environmentAttributes().getValue(EnvironmentAttributesRegistry.SANDSTORM.get(), mutablePos);
 
+        CustomWeatherGetter customWeatherGetter = (CustomWeatherGetter) renderState;
 
-        //TODO : remvoe this, test only
-        //return sandstorm ? Biome.Precipitation.NONE : precipitation;
-        return Biome.Precipitation.NONE;
+        boolean isCustomWeatherActive = customWeatherGetter.stellaris$getCurrentCustomWeather() != null;
+        return isCustomWeatherActive ? Biome.Precipitation.NONE : precipitation;
     }
 
     @WrapOperation(
@@ -103,25 +108,27 @@ public abstract class CustomWeatherMixin {
             at = @At(value = "INVOKE", target = "Ljava/util/List;size()I", ordinal = 0)
     )
     private int stellaris$addSandStormSize(@NonNull List instance, Operation<Integer> original, @Local WeatherRenderState renderState) {
-        SandstormWeatherGetter sandstormGetter = (SandstormWeatherGetter) renderState;
+        CustomWeatherGetter sandstormGetter = (CustomWeatherGetter) renderState;
 
-        return original.call(instance) + sandstormGetter.stellaris$getSandstorms().size();
+        return original.call(instance) + sandstormGetter.stellaris$customWeatherColumns().size();
     }
 
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/WeatherEffectRenderer;renderInstances(Lcom/mojang/blaze3d/vertex/VertexConsumer;Ljava/util/List;Lnet/minecraft/world/phys/Vec3;FIF)V", ordinal = 1), cancellable = true)
     public void stellaris$buildSandstorm(Vec3 cameraPos, WeatherRenderState renderState, CallbackInfo ci, @Local BufferBuilder bufferBuilder) {
-        SandstormWeatherGetter sandstormGetter = (SandstormWeatherGetter) renderState;
+        CustomWeatherGetter sandstormGetter = (CustomWeatherGetter) renderState;
 
-        renderInstances(bufferBuilder, sandstormGetter.stellaris$getSandstorms(), cameraPos, 1.0f, renderState.radius, renderState.intensity);
+        renderInstances(bufferBuilder, sandstormGetter.stellaris$customWeatherColumns(), cameraPos, 1.0f, renderState.radius, renderState.intensity);
     }
 
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;getTextureManager()Lnet/minecraft/client/renderer/texture/TextureManager;"))
     public void stellaris$getSandstormTexture(Vec3 cameraPos, WeatherRenderState renderState, CallbackInfo ci) {
 
         TextureManager textureManager = Minecraft.getInstance().getTextureManager();
+        CustomWeatherGetter sandstormGetter = (CustomWeatherGetter) renderState;
 
-        if (stellaris$sandstormTexture == null) {
-            stellaris$sandstormTexture = textureManager.getTexture(SANDSTORM_LOCATION);
+
+        if (stellaris$sandstormTexture == null && sandstormGetter.stellaris$getCurrentCustomWeather() != null) {
+            stellaris$sandstormTexture = textureManager.getTexture(sandstormGetter.stellaris$getCurrentCustomWeather().getTexture());
         }
     }
 
@@ -132,19 +139,9 @@ public abstract class CustomWeatherMixin {
             return;
         }
 
-        SandstormWeatherGetter sandstormGetter = (SandstormWeatherGetter) renderState;
+        CustomWeatherGetter sandstormGetter = (CustomWeatherGetter) renderState;
 
-        renderWeather(renderPass, stellaris$sandstormTexture, renderState.rainColumns.size() + renderState.snowColumns.size(), sandstormGetter.stellaris$getSandstorms().size());
-    }
-
-    @Inject(method = "tickRainParticles", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"), cancellable = true)
-    public void stellaris$deleteRainParticles(ClientLevel level, Camera camera, int ticks, ParticleStatus particleStatus, int weatherRadius, CallbackInfo ci, @Local(name = "rainParticlePosition") BlockPos rainParticlePosition) {
-        boolean sandstorm = level.environmentAttributes().getValue(EnvironmentAttributesRegistry.SANDSTORM.get(), rainParticlePosition);
-
-        if(!sandstorm) {
-            ci.cancel();
-        }
-
+        renderWeather(renderPass, stellaris$sandstormTexture, renderState.rainColumns.size() + renderState.snowColumns.size(), sandstormGetter.stellaris$customWeatherColumns().size());
     }
 
     //Will be used to replace rain particles for custom weather
@@ -154,33 +151,32 @@ public abstract class CustomWeatherMixin {
     )
     private void stellaris$removeRainParticles (ClientLevel instance, ParticleOptions particle, double x, double y, double z, double xd, double yd, double zd, Operation<Void> original, @Local(name = "rainParticlePosition") BlockPos rainParticlePosition) {
 
-        boolean sandstorm = instance.environmentAttributes().getValue(EnvironmentAttributesRegistry.SANDSTORM.get(), rainParticlePosition);
+        CustomWeather currentWeather = CustomWeatherRegistry.getCurrentWeather(instance, rainParticlePosition);
 
-        //TODO remove this, test only
-        sandstorm = true;
-
-        if(!sandstorm) {
+        if(currentWeather != null  ) {
+            if(currentWeather.getGroundParticle() != null) {
+                original.call(instance, currentWeather.getGroundParticle(), x, y, z, xd, yd, zd);
+            }
+        } else {
             original.call(instance, particle, x, y, z, xd, yd, zd);
         }
+
     }
 
 
-    //TODO fix sound
     @WrapOperation(
             method = "tickRainParticles",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;playLocalSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V")
     )
     private void stellaris$replaceRainSound (ClientLevel instance, BlockPos blockPos, SoundEvent soundEvent, SoundSource soundSource, float v, float v1, boolean b, Operation<Void> original, @Local(name = "rainParticlePosition") BlockPos rainParticlePosition) {
 
-        boolean sandstorm = instance.environmentAttributes().getValue(EnvironmentAttributesRegistry.SANDSTORM.get(), rainParticlePosition);
+        CustomWeather currentWeather = CustomWeatherRegistry.getCurrentWeather(instance, rainParticlePosition);
 
-        //TODO remove this, test only
-        sandstorm = true;
+        if(currentWeather != null ) {
 
-        if(sandstorm) {
-            // Replace the rain sound with the wind sound
-            instance.playLocalSound(blockPos, SoundRegistry.WIND.get(), soundSource, v, v1, b);
-
+            if(currentWeather.getSoundEvent() != null) {
+                instance.playLocalSound(blockPos, currentWeather.getSoundEvent(), soundSource, v, v1, b);
+            }
         } else {
             original.call(instance, blockPos, soundEvent, soundSource, v, v1, b);
 
@@ -189,33 +185,36 @@ public abstract class CustomWeatherMixin {
 
 
 
-    @Unique
-    private WeatherEffectRenderer.ColumnInstance createSandstormColumnInstance(final RandomSource random, final int ticks, final int x, final int bottomY, final int topY, final int z, final int lightCoords, final float partialTicks) {
-        float time = (float) ticks + partialTicks;
-        float u = (float) (random.nextDouble() + (double) (time * 0.07F * (float) random.nextGaussian()));
-        float v = (float) (random.nextDouble() + (double) (time * (float) random.nextGaussian() * 0.007F));
-        float vOffset = -((float) (ticks & 511) + partialTicks) / 512f;
-        int brightenedLightCoords = LightCoordsUtil.pack((LightCoordsUtil.block(lightCoords) * 3 + 15) / 4, (LightCoordsUtil.sky(lightCoords) * 3 + 15) / 4);
-        return new WeatherEffectRenderer.ColumnInstance(x, z, bottomY, topY, u, vOffset + v, brightenedLightCoords);
-    }
-
-
     @Mixin(WeatherRenderState.class)
-    public static class WeatherRenderStateMixin implements SandstormWeatherGetter {
+    public static class WeatherRenderStateMixin implements CustomWeatherGetter {
 
         @Final
         @Unique
         public final List<WeatherEffectRenderer.ColumnInstance> stellaris$sandstormsColumns = new ArrayList<>();
 
+        @Unique
+        public  CustomWeather stellaris$currentCustomWeather = null;
+
 
         @Override
-        public List<WeatherEffectRenderer.ColumnInstance> stellaris$getSandstorms() {
+        public List<WeatherEffectRenderer.ColumnInstance> stellaris$customWeatherColumns() {
             return stellaris$sandstormsColumns;
+        }
+
+        @Override
+        public CustomWeather stellaris$getCurrentCustomWeather() {
+            return stellaris$currentCustomWeather;
+        }
+
+        @Override
+        public void stellaris$setCurrentCustomWeather(CustomWeather weather) {
+            stellaris$currentCustomWeather = weather;
         }
 
         @Inject(method = "reset", at = @At("TAIL"), cancellable = false)
         public void stellaris$resetCustomWeather(CallbackInfo ci) {
             this.stellaris$sandstormsColumns.clear();
+            stellaris$currentCustomWeather = null;
         }
     }
 
