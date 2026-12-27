@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface CustomWeatherGetter {
 
-    public List<WeatherEffectRenderer.ColumnInstance> stellaris$customWeatherColumns();
+    List<WeatherEffectRenderer.ColumnInstance> stellaris$customWeatherColumns();
 
     CustomWeather stellaris$getCurrentCustomWeather();
 

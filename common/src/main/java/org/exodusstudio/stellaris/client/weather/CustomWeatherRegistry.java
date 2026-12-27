@@ -12,7 +12,6 @@ public class CustomWeatherRegistry {
 
     private static final HashMap<Identifier, CustomWeather> weatherMap = new HashMap<>();
 
-
     public static Identifier SANDSTORM = registerWeather(IdentifierUtils.id("sandstorm"), new SandstormWeather());
 
     public static void init() {
