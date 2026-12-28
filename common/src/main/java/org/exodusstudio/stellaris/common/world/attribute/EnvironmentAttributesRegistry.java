@@ -12,6 +12,7 @@ public class EnvironmentAttributesRegistry {
     /** NOTE: This attribute is prioritized over "minecraft:gameplay/water_evaporates" so if both of these are true freezing will take effect*/
     public static final RegistrySupplier<EnvironmentAttribute<Boolean>> FLASH_FREEZE = ENVIRONMENT_ATTRIBUTES.register("gameplay/flash_freeze", () -> EnvironmentAttribute.builder(AttributeTypes.BOOLEAN).defaultValue(false).syncable().build());
     public static final RegistrySupplier<EnvironmentAttribute<Boolean>> SANDSTORM = ENVIRONMENT_ATTRIBUTES.register("gameplay/sandstorm", () -> EnvironmentAttribute.builder(AttributeTypes.BOOLEAN).defaultValue(false).syncable().build());
+    public static final RegistrySupplier<EnvironmentAttribute<Boolean>> WEATHER = ENVIRONMENT_ATTRIBUTES.register("gameplay/weather", () -> EnvironmentAttribute.builder(AttributeTypes.BOOLEAN).defaultValue(false).syncable().build());
 
 
 }
