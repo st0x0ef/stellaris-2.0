@@ -198,6 +198,7 @@ public final class ItemsRegistry {
     public static final RegistrySupplier<ArchitecturyBucketItem> BIOFLUX_BUCKET = item("bioflux_bucket", properties -> new ArchitecturyBucketItem(FluidsRegistry.BIOFLUX_STILL, properties.stacksTo(1)));
     public static final RegistrySupplier<FluidCellItem> FLUID_CELL = item("fluid_cell", properties -> new FluidCellItem(properties, 3000));
     public static final RegistrySupplier<BiofluxGunItem> BIOFLUX_GUN = item("bioflux_gun", properties -> new BiofluxGunItem(properties.stacksTo(1)));
+    public static final RegistrySupplier<GrapplerItem> GRAPPLER = item("grappler", properties -> new GrapplerItem(properties.stacksTo(1)));
 
     // Crafting items
     public static final RegistrySupplier<Item> ENGINE_FAN = item("engine_fan");

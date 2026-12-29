@@ -26,6 +26,7 @@ import org.exodusstudio.stellaris.client.renderers.flag.FlagHeadModel;
 import org.exodusstudio.stellaris.client.renderers.trophy.BossTrophyBlockRenderer;
 import org.exodusstudio.stellaris.client.renderers.globe.GlobeBlockRenderer;
 import org.exodusstudio.stellaris.client.renderers.globe.GlobeModel;
+import org.exodusstudio.stellaris.client.renderers.grappler.GrapplerHookRenderer;
 import org.exodusstudio.stellaris.client.renderers.gravity_manipulator.GravityManipulatorBlockRenderer;
 import org.exodusstudio.stellaris.client.renderers.sliding_door.SlidingDoorRenderer;
 import org.exodusstudio.stellaris.client.renderers.gravity_manipulator.GravityManipulatorModel;
@@ -156,6 +157,7 @@ public class StellarisNeoforgeClient {
         event.registerEntityRenderer(EntityTypesRegistry.MARTIAN_SCORPION.get(), MartianScorpionRenderer::new);
         event.registerEntityRenderer(EntityTypesRegistry.MARTIAN_WALKER.get(), MartianWalkerRenderer::new);
         event.registerEntityRenderer(EntityTypesRegistry.BIOFLUX_PROJECTILE.get(), NoopRenderer::new);
+        event.registerEntityRenderer(EntityTypesRegistry.GRAPPLER_HOOK.get(), GrapplerHookRenderer::new);
 
     }
 

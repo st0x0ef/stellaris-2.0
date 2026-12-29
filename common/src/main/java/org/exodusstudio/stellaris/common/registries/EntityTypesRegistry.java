@@ -16,6 +16,7 @@ import org.exodusstudio.stellaris.common.entities.mobs.heartofluna.HeartOfLunaBo
 import org.exodusstudio.stellaris.common.entities.mobs.starcrawler.StarCrawlerEntity;
 import org.exodusstudio.stellaris.common.entities.mobs.starcrawlerboss.StarCrawlerBossEntity;
 import org.exodusstudio.stellaris.common.entities.projectiles.BiofluxProjectile;
+import org.exodusstudio.stellaris.common.entities.projectiles.GrapplerHook;
 import org.exodusstudio.stellaris.common.entities.vehicles.LanderEntity;
 import org.exodusstudio.stellaris.common.entities.vehicles.RocketEntity;
 import org.exodusstudio.stellaris.common.entities.vehicles.RoverEntity;
@@ -89,6 +90,10 @@ public class EntityTypesRegistry {
     public static final RegistrySupplier<EntityType<BiofluxProjectile>> BIOFLUX_PROJECTILE = register("bioflux_projectile",
         BiofluxProjectile::new, MobCategory.MISC,
             builder -> builder.sized(0.25F, 0.25F).noLootTable().clientTrackingRange(4).updateInterval(10));
+
+    public static final RegistrySupplier<EntityType<GrapplerHook>> GRAPPLER_HOOK = register("grappler_hook",
+        GrapplerHook::new, MobCategory.MISC,
+            builder -> builder.sized(0.25F, 0.25F).noLootTable().noSave().noSummon().clientTrackingRange(16).updateInterval(10));
 
     private static <T extends Entity> RegistrySupplier<EntityType<T>> register(String id, EntityType.EntityFactory<T> factory,
                                                                                MobCategory category,

@@ -19,6 +19,7 @@ import org.exodusstudio.stellaris.client.renderers.blender.BlenderBlockRenderer;
 import org.exodusstudio.stellaris.client.renderers.flag.FlagBlockRenderer;
 import org.exodusstudio.stellaris.client.renderers.trophy.BossTrophyBlockRenderer;
 import org.exodusstudio.stellaris.client.renderers.globe.GlobeBlockRenderer;
+import org.exodusstudio.stellaris.client.renderers.grappler.GrapplerHookRenderer;
 import org.exodusstudio.stellaris.client.renderers.gravity_manipulator.GravityManipulatorBlockRenderer;
 import org.exodusstudio.stellaris.client.renderers.sliding_door.SlidingDoorRenderer;
 import org.exodusstudio.stellaris.client.renderers.lander.LanderRenderer;
@@ -135,6 +136,7 @@ public final class StellarisFabricClient implements ClientModInitializer {
         EntityRenderers.register(EntityTypesRegistry.MARTIAN_SCORPION.get(), MartianScorpionRenderer::new);
         EntityRenderers.register(EntityTypesRegistry.MARTIAN_WALKER.get(), MartianWalkerRenderer::new);
         EntityRenderers.register(EntityTypesRegistry.BIOFLUX_PROJECTILE.get(), NoopRenderer::new);
+        EntityRenderers.register(EntityTypesRegistry.GRAPPLER_HOOK.get(), GrapplerHookRenderer::new);
     }
 
     private void registerFluidRenderers() {

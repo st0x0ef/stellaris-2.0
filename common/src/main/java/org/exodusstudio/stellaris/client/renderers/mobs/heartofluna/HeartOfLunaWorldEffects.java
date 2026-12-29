@@ -206,7 +206,7 @@ public final class HeartOfLunaWorldEffects {
         quad(pose, out, center.subtract(u).subtract(v), center.add(u).subtract(v), center.add(u).add(v), center.subtract(u).add(v), color, 0, 0, 1, 1);
     }
 
-    private static void beam(PoseStack.Pose pose, VertexConsumer out, Vec3 a, Vec3 b, double radius, double endRadius, double spin, double scroll, int color, int sides) {
+    public static void beam(PoseStack.Pose pose, VertexConsumer out, Vec3 a, Vec3 b, double radius, double endRadius, double spin, double scroll, int color, int sides) {
         if (radius <= 0 || a.distanceToSqr(b) < 0.0001) return;
         Vec3 axis = b.subtract(a).normalize(), u = perpendicular(axis), v = axis.cross(u);
         double length = a.distanceTo(b) * 0.4;

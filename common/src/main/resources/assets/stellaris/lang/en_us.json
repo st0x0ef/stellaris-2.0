@@ -170,6 +170,7 @@
   "item.stellaris.astrum_liquidus_bucket": "Astrum Liquidus Bucket",
   "item.stellaris.bioflux_bucket": "Bioflux Bucket",
   "item.stellaris.bioflux_gun": "Bioflux Gun",
+  "item.stellaris.grappler": "Grappler",
 
   "item.stellaris.dark_cobblestone": "Dark Cobblestone",
   "item.stellaris.dark_infected_dirt": "Dark Infected Dirt",
@@ -652,6 +653,11 @@
   "config.stellaris.foodConfig.desc": "Settings related to eating canned food.",
   "config.stellaris.foodConfig.fluidCellWaterPerCan.desc": "The minimum amount of water a can need to be eaten",
 
+  "config.stellaris.grapplerConfig": "Grappler Settings",
+  "config.stellaris.grapplerMaxDistance": "Grappler Max Distance",
+  "config.stellaris.grapplerConfig.desc": "Settings related to the Grappler.",
+  "config.stellaris.grapplerConfig.grapplerMaxDistance.desc": "How far (in blocks) the Grappler can reach. The render and simulation distances also limit it, up to about 250 blocks.",
+
   "config.stellaris.showOxygenDebug": "Show Oxygen Debug",
   "config.stellaris.showOxygenDebug.desc": "Show oxygen debug information on the HUD.",
 
@@ -700,6 +706,7 @@
   "entity.stellaris.martian_scorpion": "Martian Scorpion",
   "entity.stellaris.martian_walker": "Martian Walker",
   "entity.stellaris.bioflux_projectile": "Bioflux",
+  "entity.stellaris.grappler_hook": "Grappler Hook",
 
 
   "stat.stellaris.rocket_launched": "Rocket Launched",
@@ -956,6 +963,9 @@
   "tooltip.item.stellaris.bioflux_gun.ammo": "Uses the Bioflux stored in your Fluid Cells",
   "tooltip.item.stellaris.bioflux_gun.shot_size": "Bioflux per shot: %s mB",
   "tooltip.item.stellaris.bioflux_gun.switch": "Press %s to change the amount",
+  "tooltip.item.stellaris.grappler.block": "Pulls you toward blocks",
+  "tooltip.item.stellaris.grappler.mob": "Pulls mobs toward you",
+  "tooltip.item.stellaris.grappler.release": "Press %s to let go",
   "tooltip.item.stellaris.fluid_cell.content": "%s : %s / %s",
   "tooltip.item.stellaris.fluid_cell.empty": "%s: 0 / %s",
   "tooltip.item.stellaris.fluid_tank.content": "%s : %s / %s",

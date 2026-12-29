@@ -168,6 +168,15 @@ public class CommonConfig implements PostValidation {
     }
 
     @ScreenInfos.InnerConfig
+    @ScreenInfos.Description("config.stellaris.grapplerConfig.desc")
+    public GrapplerConfig grapplerConfig = new GrapplerConfig();
+
+    public static class GrapplerConfig {
+        @ScreenInfos.Description(value = "config.stellaris.grapplerConfig.grapplerMaxDistance.desc")
+        public int grapplerMaxDistance = 96;
+    }
+
+    @ScreenInfos.InnerConfig
     @ScreenInfos.Description("config.stellaris.assistantConfig.desc")
     public AssistantConfig assistantConfig = new AssistantConfig();
 
@@ -227,6 +236,8 @@ public class CommonConfig implements PostValidation {
         machineConfig.blenderTicksPerCraft = atLeast("machineConfig.blenderTicksPerCraft", machineConfig.blenderTicksPerCraft, 1);
 
         foodConfig.fluidCellWaterPerCan = atLeast("foodConfig.fluidCellWaterPerCan", foodConfig.fluidCellWaterPerCan, 1);
+
+        grapplerConfig.grapplerMaxDistance = atLeast("grapplerConfig.grapplerMaxDistance", grapplerConfig.grapplerMaxDistance, 1);
     }
 
     private static int atLeast(String name, int value, int min) {
