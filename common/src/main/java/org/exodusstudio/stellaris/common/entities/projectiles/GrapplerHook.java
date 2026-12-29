@@ -4,10 +4,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -16,6 +18,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -33,6 +36,8 @@ public class GrapplerHook extends Projectile {
     private static final int CHUNK_EDGE_MARGIN = 8;
     private static final double PULL_SPEED = 1.5D;
     private static final double PULL_ACCELERATION = 0.3D;
+    private static final double BEAM_RADIUS = 0.15D;
+    private static final double BEAM_SEARCH_MARGIN = 5.0D;
     private static final double BLOCK_STOP_DISTANCE = 1.5D;
     private static final double ENTITY_STOP_DISTANCE = 2.5D;
 
@@ -89,6 +94,10 @@ public class GrapplerHook extends Projectile {
             return;
         }
         if (owner == null) {
+            return;
+        }
+        if (!this.level().isClientSide() && this.isBeamHit(owner)) {
+            this.breakHook();
             return;
         }
 
@@ -186,6 +195,74 @@ public class GrapplerHook extends Projectile {
         if (arrived && !this.level().isClientSide()) {
             this.discard();
         }
+    }
+
+    @Override
+    public boolean isPickable() {
+        return true;
+    }
+
+    @Override
+    public boolean hurtClient(DamageSource source) {
+        return true;
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (this.isInvulnerableToBase(source)) {
+            return false;
+        }
+
+        this.breakHook();
+        return true;
+    }
+
+    private void breakHook() {
+        this.playSound(SoundEvents.CHAIN_BREAK, 3.0F, 1.2F);
+        this.discard();
+    }
+
+    private boolean isBeamHit(Player owner) {
+        Vec3 muzzle = GrapplerItem.getMuzzlePosition(owner, 1.0F);
+        AABB searchArea = new AABB(muzzle, this.position()).inflate(BEAM_SEARCH_MARGIN);
+        return this.level().getEntitiesOfClass(Projectile.class, searchArea, projectile -> this.canCutBeam(projectile, owner)).stream().anyMatch(projectile -> this.crossesBeam(muzzle, projectile))
+                || this.level().players().stream().anyMatch(player -> player != owner && this.swingsAtBeam(muzzle, player));
+    }
+
+    private boolean canCutBeam(Projectile projectile, Player owner) {
+        Entity shooter = projectile.getOwner();
+        return !(projectile instanceof GrapplerHook) && (shooter == null || shooter != owner && shooter != this.getHookedEntity());
+    }
+
+    private boolean crossesBeam(Vec3 muzzle, Projectile projectile) {
+        Vec3 previous = new Vec3(projectile.xo, projectile.yo, projectile.zo);
+        return previous.distanceToSqr(projectile.position()) > 1.0E-4D && distanceBetweenSegments(muzzle, this.position(), previous, projectile.position()) <= BEAM_RADIUS + projectile.getBbWidth() / 2.0D;
+    }
+
+    private boolean swingsAtBeam(Vec3 muzzle, Player player) {
+        if (player.isSpectator() || !player.swinging || player.swingTime > 0) {
+            return false;
+        }
+
+        Vec3 reach = player.pick(player.entityInteractionRange(), 1.0F, false).getLocation();
+        return distanceBetweenSegments(muzzle, this.position(), player.getEyePosition(), reach) <= BEAM_RADIUS;
+    }
+
+    private static double distanceBetweenSegments(Vec3 startA, Vec3 endA, Vec3 startB, Vec3 endB) {
+        Vec3 a = endA.subtract(startA);
+        Vec3 b = endB.subtract(startB);
+        Vec3 offset = startA.subtract(startB);
+        double aa = a.lengthSqr();
+        double bb = b.lengthSqr();
+        double ab = a.dot(b);
+        double aOffset = a.dot(offset);
+        double bOffset = b.dot(offset);
+        double determinant = aa * bb - ab * ab;
+
+        double alongA = determinant > 1.0E-7D ? Mth.clamp((ab * bOffset - bb * aOffset) / determinant, 0.0D, 1.0D) : 0.0D;
+        double alongB = bb > 1.0E-7D ? Mth.clamp((ab * alongA + bOffset) / bb, 0.0D, 1.0D) : 0.0D;
+        alongA = aa > 1.0E-7D ? Mth.clamp((ab * alongB - aOffset) / aa, 0.0D, 1.0D) : 0.0D;
+        return startA.add(a.scale(alongA)).distanceTo(startB.add(b.scale(alongB)));
     }
 
     @Override

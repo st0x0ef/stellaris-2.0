@@ -9,8 +9,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.FishingHookRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaWorldEffects;
@@ -51,22 +49,13 @@ public class GrapplerHookRenderer extends EntityRenderer<GrapplerHook, FishingHo
 
     private static Vec3 getMuzzlePosition(Player owner, float partialTick) {
         Minecraft minecraft = Minecraft.getInstance();
-        HumanoidArm arm = owner.getMainHandItem().getItem() instanceof GrapplerItem ? owner.getMainArm() : owner.getMainArm().getOpposite();
-        int side = arm == HumanoidArm.RIGHT ? 1 : -1;
-
         if (owner == minecraft.player && minecraft.options.getCameraType().isFirstPerson()) {
             float fov = minecraft.options.fov().get();
-            Vec3 offset = minecraft.gameRenderer.getMainCamera().getNearPlane(fov).getPointOnPlane(side * 0.59F, -0.46F).scale(960.0D / fov);
+            Vec3 offset = minecraft.gameRenderer.getMainCamera().getNearPlane(fov).getPointOnPlane(GrapplerItem.getHoldingSide(owner) * 0.59F, -0.46F).scale(960.0D / fov);
             return owner.getEyePosition(partialTick).add(offset);
         }
 
-        float bodyRotation = Mth.lerp(partialTick, owner.yBodyRotO, owner.yBodyRot) * Mth.DEG_TO_RAD;
-        double sin = Mth.sin(bodyRotation);
-        double cos = Mth.cos(bodyRotation);
-        double right = side * 0.35D * owner.getScale();
-        double forward = 0.8D * owner.getScale();
-        double down = 0.45D * owner.getScale() + (owner.isCrouching() ? 0.1875D : 0.0D);
-        return owner.getEyePosition(partialTick).add(-cos * right - sin * forward, -down, -sin * right + cos * forward);
+        return GrapplerItem.getMuzzlePosition(owner, partialTick);
     }
 
     @Override

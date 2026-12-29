@@ -6,8 +6,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
@@ -50,6 +52,21 @@ public class GrapplerItem extends Item {
 
     public static boolean isHolding(Player player) {
         return player.getMainHandItem().getItem() instanceof GrapplerItem || player.getOffhandItem().getItem() instanceof GrapplerItem;
+    }
+
+    public static int getHoldingSide(Player player) {
+        HumanoidArm arm = player.getMainHandItem().getItem() instanceof GrapplerItem ? player.getMainArm() : player.getMainArm().getOpposite();
+        return arm == HumanoidArm.RIGHT ? 1 : -1;
+    }
+
+    public static Vec3 getMuzzlePosition(Player player, float partialTick) {
+        float bodyRotation = Mth.lerp(partialTick, player.yBodyRotO, player.yBodyRot) * Mth.DEG_TO_RAD;
+        double sin = Mth.sin(bodyRotation);
+        double cos = Mth.cos(bodyRotation);
+        double right = getHoldingSide(player) * 0.35D * player.getScale();
+        double forward = 0.8D * player.getScale();
+        double down = 0.45D * player.getScale() + (player.isCrouching() ? 0.1875D : 0.0D);
+        return player.getEyePosition(partialTick).add(-cos * right - sin * forward, -down, -sin * right + cos * forward);
     }
 
     private static boolean hasActiveHook(Level level, Player player) {
