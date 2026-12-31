@@ -10,6 +10,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import org.exodusstudio.stellaris.common.registries.SoundRegistry;
 import org.exodusstudio.stellaris.common.utils.IdentifierUtils;
+import org.exodusstudio.stellaris.common.world.attribute.EnvironmentAttributesRegistry;
 import org.jetbrains.annotations.Nullable;
 
 public class SandstormWeather implements CustomWeather {
@@ -19,8 +20,7 @@ public class SandstormWeather implements CustomWeather {
 
     @Override
     public boolean isActive(Level level, BlockPos pos) {
-        return true;
-        //return level.environmentAttributes().getValue(EnvironmentAttributesRegistry.SANDSTORM.get(), pos);
+        return level.environmentAttributes().getValue(EnvironmentAttributesRegistry.SANDSTORM.get(), pos);
     }
 
     @Override

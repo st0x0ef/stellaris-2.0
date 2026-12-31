@@ -21,6 +21,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.levelgen.Heightmap;
 import org.exodusstudio.stellaris.Stellaris;
 import org.exodusstudio.stellaris.client.overlays.FadingHolder;
 import org.exodusstudio.stellaris.common.antennas.Antenna;
@@ -245,7 +246,7 @@ public class StellarisCommands {
                                     }
 
                                     ServerLevel level = context.getPlayer().level();
-                                    BlockPos pos = context.getPlayer().getOnPos();
+                                    BlockPos pos = context.getPlayer().getOnPos().above();
                                     StringBuilder info = new StringBuilder();
                                     info.append("Level: ").append(level.dimension()).append("\n");
                                     info.append("canHaveWeather: ").append(level.canHaveWeather()).append("\n");
@@ -255,7 +256,10 @@ public class StellarisCommands {
                                     info.append(" - Not End: ").append(level.dimension() != Level.END).append("\n");
 
                                     info.append("isThundering: ").append(level.isThundering()).append("\n");
-                                    info.append("Precipitation: ").append(level.precipitationAt(pos)).append("\n");
+                                    info.append("Precipitation at: ").append(level.precipitationAt(pos)).append("\n");
+                                    info.append(" - can see sky: ").append(level.canSeeSky(pos)).append("\n");
+                                    info.append(" - Highmaps: ").append(level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos).getY() > pos.getY()).append("\n");
+
                                     info.append("Position: ").append(pos).append("\n");
 
                                     context.sendSuccess(Component.literal(info.toString()), false);

@@ -3,7 +3,9 @@
     "minecraft:gameplay/snow_golem_melts": true,
     "minecraft:visual/sky_color": "#d09a6e",
     "minecraft:visual/fog_color": "#c08a62",
-    "stellaris:gameplay/sandstorm": true
+    "stellaris:gameplay/sandstorm": true,
+    "stellaris:gameplay/weather": true
+
   },
   "carvers": [
     "minecraft:cave",

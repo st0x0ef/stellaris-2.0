@@ -6,6 +6,7 @@ import dev.architectury.registry.client.level.entity.EntityModelLayerRegistry;
 import fr.tathan.exoconfig.common.loader.ConfigsRegistry;
 import fr.tathan.exoconfig.platform.PlatformClientHelper;
 import net.minecraft.client.model.object.boat.BoatModel;
+import net.minecraft.client.renderer.fog.FogRenderer;
 import org.exodusstudio.stellaris.Stellaris;
 import org.exodusstudio.stellaris.client.cinematic.*;
 import org.exodusstudio.stellaris.client.debug.OxygenDebugRenderer;
@@ -37,6 +38,7 @@ import org.exodusstudio.stellaris.client.renderers.rockets.models.SmallRocketMod
 import org.exodusstudio.stellaris.client.renderers.rockets.models.TinyRocketModel;
 import org.exodusstudio.stellaris.client.renderers.space_suit.SpaceSuitModel;
 import org.exodusstudio.stellaris.client.screens.tablet.application.ApplicationRegistry;
+import org.exodusstudio.stellaris.common.effects.SandStormEffect;
 import org.exodusstudio.stellaris.common.registries.ItemsRegistry;
 import org.exodusstudio.stellaris.common.registries.WoodTypesRegister;
 import org.exodusstudio.stellaris.platform.ArmorPlatform;
@@ -89,6 +91,8 @@ public class StellarisClient {
                 Stellaris.CONFIG,
                 CLIENT_CONFIG
         );
+
+        FogRenderer.FOG_ENVIRONMENTS.addFirst(new SandStormEffect.SandStormFogFunction());
     }
 
     public static void registerOverlays() {
@@ -114,6 +118,10 @@ public class StellarisClient {
 
         ClientGuiEvent.RENDER_HUD.register(
                 SpaceSuitOverlay::render
+        );
+
+        ClientGuiEvent.RENDER_HUD.register(
+                SandstormOverlay::render
         );
 
         StarCrawlerBossHud.init();

@@ -1,7 +1,7 @@
 {
   "world": "stellaris:mars",
   "id": "stellaris:mars",
-  "weather": false,
+  "weather": true,
   "cloud_settings": {
     "cloud": false
   },

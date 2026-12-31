@@ -13,6 +13,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -32,6 +33,7 @@ import org.exodusstudio.stellaris.common.data.recipes.BlendingRecipe;
 import org.exodusstudio.stellaris.common.data.recipes.ElectrolyzeRecipe;
 import org.exodusstudio.stellaris.common.data.recipes.FuelRefineryRecipe;
 import org.exodusstudio.stellaris.common.data.recipes.RocketStationRecipe;
+import org.exodusstudio.stellaris.common.effects.SandStormEffect;
 import org.exodusstudio.stellaris.common.items.space_suit.SpaceSuitBoots;
 import org.exodusstudio.stellaris.common.items.space_suit.SpaceSuitHelmet;
 import org.exodusstudio.stellaris.common.keybinds.KeyVariables;
@@ -42,8 +44,10 @@ import org.exodusstudio.stellaris.common.network.packets.ElectrolyzerSyncerPacke
 import org.exodusstudio.stellaris.common.network.packets.FuelRefinerySyncerPacket;
 import org.exodusstudio.stellaris.common.network.packets.RecipeSyncerPacket;
 import org.exodusstudio.stellaris.common.registries.BlocksRegistry;
+import org.exodusstudio.stellaris.common.registries.EffectsRegistry;
 import org.exodusstudio.stellaris.common.registries.RecipesRegistry;
 import org.exodusstudio.stellaris.common.utils.Utils;
+import org.exodusstudio.stellaris.common.world.attribute.EnvironmentAttributesRegistry;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -71,8 +75,24 @@ public class Events {
             if (player instanceof ServerPlayer serverPlayer) {
                 StarCrawlerBossIntroManager.tickPlayer(serverPlayer);
                 StarCrawlerBossDeathManager.tickPlayer(serverPlayer);
+
+                ServerLevel level = serverPlayer.level();
+
+                if(level.canSeeSky(player.getOnPos().above()) && level.isRaining()) {
+                    boolean isInSandstorm = level.environmentAttributes().getValue(EnvironmentAttributesRegistry.SANDSTORM.get(), player.getOnPos());
+
+                    boolean hasSandstormEffect = player.hasEffect(EffectsRegistry.getHolder(EffectsRegistry.SANDSTORM));
+
+                    boolean canApplyEffect = hasSandstormEffect ? SandStormEffect.canApplyEffect(player.getEffect(EffectsRegistry.getHolder(EffectsRegistry.SANDSTORM))) : true;
+                    
+                    if (isInSandstorm && canApplyEffect) {
+                        player.addEffect(new MobEffectInstance(EffectsRegistry.getHolder(EffectsRegistry.SANDSTORM), 100));
+                    }
+                }
             }
         });
+
+
 
         EntityEvent.LIVING_HURT.register((entity, source, amount) ->
                 (StarCrawlerBossIntroManager.shouldProtect(entity, source)

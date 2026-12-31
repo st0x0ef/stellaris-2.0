@@ -3,6 +3,7 @@ package org.exodusstudio.stellaris.mixin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import org.exodusstudio.stellaris.Stellaris;
 import org.exodusstudio.stellaris.common.data.Planet;
 import org.exodusstudio.stellaris.common.data.PlanetsData;
 import org.exodusstudio.stellaris.common.world.attribute.EnvironmentAttributesRegistry;
@@ -33,7 +34,13 @@ public class LevelWeatherMixin {
     private void stellaris$noPrecipitation(BlockPos pos, CallbackInfoReturnable<Biome.Precipitation> cir) {
         Level level = (Level) (Object) this;
 
-        if(!level.environmentAttributes().getValue(EnvironmentAttributesRegistry.WEATHER.get(), pos)) {
+        if(level.environmentAttributes() == null) {
+            return;
+        }
+
+        boolean hasWeather = level.environmentAttributes().getValue(EnvironmentAttributesRegistry.WEATHER.get(), pos);
+
+        if(!hasWeather) {
             cir.setReturnValue(Biome.Precipitation.NONE);
         }
 

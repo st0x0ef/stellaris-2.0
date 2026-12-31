@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import org.exodusstudio.stellaris.common.utils.IdentifierUtils;
+import org.exodusstudio.stellaris.common.world.attribute.EnvironmentAttributesRegistry;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -30,6 +31,12 @@ public class CustomWeatherRegistry {
 
     @Nullable
     public static CustomWeather getCurrentWeather(Level level, BlockPos pos) {
+        boolean isWeatherDisabled = !level.environmentAttributes().getValue(EnvironmentAttributesRegistry.WEATHER.get(), pos);
+
+        if(isWeatherDisabled) {
+            return null;
+        }
+
         for (CustomWeather weather : weatherMap.values()) {
             if (weather.isActive(level, pos)) {
                 return weather;
