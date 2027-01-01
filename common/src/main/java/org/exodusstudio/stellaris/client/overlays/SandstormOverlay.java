@@ -29,6 +29,12 @@ public class SandstormOverlay {
         Player player = minecraft.player;
         Holder<MobEffect> sandStorm = EffectsRegistry.getHolder(EffectsRegistry.SANDSTORM);
 
+        //If the overlay is being rendered for more than 10 seconds
+        int alphaValue = Mth.clamp( (int) ((OVERLAY_TIME - BLUR_THRESHOLD) * 0.5f) , 0, 255);
+        int color = ARGB.color(alphaValue, 192, 138, 98);
+        graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), color);
+
+
         if (player.hasEffect(sandStorm)) {
             hadEffectLastTick = true;
             MobEffectInstance instance = player.getEffect(sandStorm);
@@ -40,12 +46,6 @@ public class SandstormOverlay {
         } else {
             hadEffectLastTick = false;
         }
-
-
-        //If the overlay is being rendered for more than 10 seconds
-        int alphaValue = Mth.clamp( (int) ((OVERLAY_TIME - BLUR_THRESHOLD) * 0.5f) , 0, 255);
-        int color = ARGB.color(alphaValue, 192, 138, 98);
-        graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), color);
 
         if(!hadEffectLastTick && OVERLAY_TIME > 0) {
             OVERLAY_TIME -= 10;
