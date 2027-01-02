@@ -16,4 +16,5 @@ public class BlockItemMixin {
     private void stellaris$extinguishInVacuum(BlockPlaceContext context, CallbackInfoReturnable<BlockState> cir) {
         cir.setReturnValue(OxygenUtils.getPlacementStateWithoutOxygen(context.getLevel(), context.getClickedPos(), cir.getReturnValue()));
     }
+
 }

@@ -9,6 +9,7 @@ import dev.architectury.registry.ReloadListenerRegistry;
 import fr.tathan.exoconfig.common.loader.ConfigsRegistry;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.PackType;
+import org.exodusstudio.stellaris.client.weather.CustomWeatherRegistry;
 import org.exodusstudio.stellaris.common.data.space_station.SpaceStationData;
 import org.exodusstudio.stellaris.common.data.wiki.WikiEntryPack;
 import org.exodusstudio.stellaris.common.config.CommonConfig;
@@ -26,6 +27,7 @@ import org.exodusstudio.stellaris.common.network.packets.SyncWiki;
 import org.exodusstudio.stellaris.common.registries.*;
 import org.exodusstudio.stellaris.common.utils.IdentifierUtils;
 import org.exodusstudio.stellaris.common.world.ModFeatures;
+import org.exodusstudio.stellaris.common.world.attribute.AttributeTypeRegistry;
 import org.exodusstudio.stellaris.common.world.attribute.EnvironmentAttributesRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -48,6 +50,7 @@ public final class Stellaris {
         CONFIG = ConfigsRegistry.getInstance().registerConfig(new CommonConfig(), CONFIG);
 
         RecipesRegistry.register();
+        CustomWeatherRegistry.init();
 
         NetworkRegistry.init();
         FluidsRegistry.init();
@@ -70,6 +73,7 @@ public final class Stellaris {
         StatsRegistry.STATS.register();
         MenuTypesRegistry.MENU_TYPE.register();
         MenuProviderRegistry.register();
+        AttributeTypeRegistry.ATTRIBUTE_TYPE.register();
         EnvironmentAttributesRegistry.ENVIRONMENT_ATTRIBUTES.register();
         ModFeatures.FEATURES.register();
         BiomeRegistry.init();

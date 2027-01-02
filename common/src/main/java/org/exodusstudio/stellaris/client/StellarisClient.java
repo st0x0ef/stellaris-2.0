@@ -6,11 +6,9 @@ import dev.architectury.registry.client.level.entity.EntityModelLayerRegistry;
 import fr.tathan.exoconfig.common.loader.ConfigsRegistry;
 import fr.tathan.exoconfig.platform.PlatformClientHelper;
 import net.minecraft.client.model.object.boat.BoatModel;
+import net.minecraft.client.renderer.fog.FogRenderer;
 import org.exodusstudio.stellaris.Stellaris;
-import org.exodusstudio.stellaris.client.cinematic.StarCrawlerBossIntroController;
-import org.exodusstudio.stellaris.client.cinematic.StarCrawlerBossIntroRenderer;
-import org.exodusstudio.stellaris.client.cinematic.StarCrawlerBossDeathController;
-import org.exodusstudio.stellaris.client.cinematic.StarCrawlerBossDeathRenderer;
+import org.exodusstudio.stellaris.client.cinematic.*;
 import org.exodusstudio.stellaris.client.debug.OxygenDebugRenderer;
 import org.exodusstudio.stellaris.client.effects.ParasiteCameraShake;
 import org.exodusstudio.stellaris.client.events.ClientEvents;
@@ -18,6 +16,9 @@ import org.exodusstudio.stellaris.client.overlays.*;
 import org.exodusstudio.stellaris.client.registry.BoatModelLayerRegistry;
 import org.exodusstudio.stellaris.client.registry.FluidInfosRegistry;
 import org.exodusstudio.stellaris.client.renderers.blender.BlenderBlockModel;
+import org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaHud;
+import org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaParticles;
+import org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaScreenEffects;
 import org.exodusstudio.stellaris.common.compats.rei.REICompat;
 import org.exodusstudio.stellaris.client.registry.KeyMappingsRegistry;
 import org.exodusstudio.stellaris.client.renderers.rover.RoverModel;
@@ -37,6 +38,7 @@ import org.exodusstudio.stellaris.client.renderers.rockets.models.SmallRocketMod
 import org.exodusstudio.stellaris.client.renderers.rockets.models.TinyRocketModel;
 import org.exodusstudio.stellaris.client.renderers.space_suit.SpaceSuitModel;
 import org.exodusstudio.stellaris.client.screens.tablet.application.ApplicationRegistry;
+import org.exodusstudio.stellaris.common.effects.SandStormEffect;
 import org.exodusstudio.stellaris.common.registries.ItemsRegistry;
 import org.exodusstudio.stellaris.common.registries.WoodTypesRegister;
 import org.exodusstudio.stellaris.platform.ArmorPlatform;
@@ -89,6 +91,8 @@ public class StellarisClient {
                 Stellaris.CONFIG,
                 CLIENT_CONFIG
         );
+
+        FogRenderer.FOG_ENVIRONMENTS.addFirst(new SandStormEffect.SandStormFogFunction());
     }
 
     public static void registerOverlays() {
@@ -116,11 +120,15 @@ public class StellarisClient {
                 SpaceSuitOverlay::render
         );
 
+        ClientGuiEvent.RENDER_HUD.register(
+                SandstormOverlay::render
+        );
+
         StarCrawlerBossHud.init();
-        org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaHud.init();
-        org.exodusstudio.stellaris.client.cinematic.HeartOfLunaCinematic.init();
-        org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaParticles.init();
-        org.exodusstudio.stellaris.client.renderers.mobs.heartofluna.HeartOfLunaScreenEffects.init();
+        HeartOfLunaHud.init();
+        HeartOfLunaCinematic.init();
+        HeartOfLunaParticles.init();
+        HeartOfLunaScreenEffects.init();
         StarCrawlerBossIntroRenderer.init();
         StarCrawlerBossDeathRenderer.init();
     }

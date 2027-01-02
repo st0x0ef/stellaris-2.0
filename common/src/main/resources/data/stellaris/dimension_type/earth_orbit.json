@@ -7,6 +7,10 @@
   "ambient_light": 0,
   "logical_height": 256,
   "infiniburn": "#minecraft:infiniburn_overworld",
+  "attributes": {
+    "stellaris:gameplay/weather": false
+  },
+
   "min_y": 0,
   "height": 256,
   "monster_spawn_light_level": 0,

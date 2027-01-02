@@ -14,11 +14,14 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.levelgen.Heightmap;
 import org.exodusstudio.stellaris.Stellaris;
 import org.exodusstudio.stellaris.client.overlays.FadingHolder;
 import org.exodusstudio.stellaris.common.antennas.Antenna;
@@ -232,6 +235,36 @@ public class StellarisCommands {
                                         landerEntity.fillInventoryFromRocket(rocketEntity);
                                         rocketEntity.remove(Entity.RemovalReason.DISCARDED);
                                     }
+
+                                    return context.success();
+                                })
+                        )
+                        .addSubCommand(builder.createSubCommand("weatherInfo")
+                                .execute((context) -> {
+                                    if (!context.runByPlayer()) {
+                                        return context.failure();
+                                    }
+
+                                    ServerLevel level = context.getPlayer().level();
+                                    BlockPos pos = context.getPlayer().getOnPos().above();
+                                    StringBuilder info = new StringBuilder();
+                                    info.append("Level: ").append(level.dimension()).append("\n");
+                                    info.append("canHaveWeather: ").append(level.canHaveWeather()).append("\n");
+
+                                    info.append(" - SkyLight: ").append(level.dimensionType().hasSkyLight()).append("\n");
+                                    info.append(" - Don't have ceiling: ").append(!level.dimensionType().hasCeiling()).append("\n");
+                                    info.append(" - Not End: ").append(level.dimension() != Level.END).append("\n");
+
+                                    info.append("isThundering: ").append(level.isThundering()).append("\n");
+                                    info.append("Precipitation at: ").append(level.precipitationAt(pos)).append("\n");
+                                    info.append(" - can see sky: ").append(level.canSeeSky(pos)).append("\n");
+                                    info.append(" - Highmaps: ").append(level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos).getY() > pos.getY()).append("\n");
+
+                                    info.append("Position: ").append(pos).append("\n");
+
+                                    context.sendSuccess(Component.literal(info.toString()), false);
+
+                                    Stellaris.LOG.info(info.toString());
 
                                     return context.success();
                                 })
